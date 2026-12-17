@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="description" content="Scaro Cafe, Piazza Ravanusella 1, Agrigento. Stasera, menu, eventi e prenotazioni.">
+<meta name="description" content="Scaro Cafe, Piazza Ravanusella 1, Agrigento. Scarofest IV dal 18 dicembre al 6 gennaio: menu, eventi e prenotazioni.">
 <link rel="icon" href="data:,">
 <title>Scaro Cafe — Agrigento</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -62,7 +62,7 @@ a{color:inherit}
   border:1.5px solid var(--navy);background:var(--paper);
 }
 .lang button{
-  min-width:36px;min-height:32px;padding:5px 9px;border:0;border-radius:999px;
+  min-width:33px;min-height:32px;padding:5px 7px;border:0;border-radius:999px;
   background:transparent;color:var(--navy);font-size:.76rem;font-weight:900;letter-spacing:.06em;
 }
 .lang button[aria-pressed="true"]{background:var(--navy);color:#fff8ea}
@@ -73,7 +73,7 @@ a{color:inherit}
   .brand .word{font-size:1.05rem}
   .status{font-size:.68rem;padding:7px 8px;white-space:nowrap}
   .brand img{width:42px;height:42px}
-  .lang button{min-width:31px;padding:5px 7px;font-size:.72rem}
+  .lang button{min-width:29px;padding:5px 5px;font-size:.7rem}
 }
 
 /* screens */
@@ -159,6 +159,19 @@ p.lede{color:var(--muted);margin:0 0 16px;line-height:1.55;font-size:.96rem}
 .pitch p{margin:0;color:var(--muted);line-height:1.6;font-size:.93rem}
 .pitch p b{color:var(--ink)}
 
+
+/* chi è lo scaro */
+.about{margin-top:30px;background:var(--paper);border:1.5px solid var(--line);border-radius:var(--radius);padding:20px}
+.about h2{margin:0 0 12px;font-size:1.34rem;font-weight:900;letter-spacing:-.01em;color:var(--navy)}
+.souls{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.souls span{padding:6px 13px;border-radius:999px;font-size:.74rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#fff8ea}
+.souls span:nth-child(1){background:var(--navy)}
+.souls span:nth-child(2){background:var(--red)}
+.souls span:nth-child(3){background:var(--mustard);color:#2a1d02}
+.about p{margin:0 0 12px;color:var(--muted);line-height:1.62;font-size:.96rem}
+.about p b{color:var(--navy)}
+.about .btn{margin-top:4px}
+
 /* menu — come il cartaceo */
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 20px}
 .chip{
@@ -233,6 +246,44 @@ p.lede{color:var(--muted);margin:0 0 16px;line-height:1.55;font-size:.96rem}
 .poster span{display:block;margin-top:2px;color:var(--muted);font-size:.8rem}
 .poster:active{transform:scale(.985)}
 
+
+/* scarofest */
+.fest{
+  --fest-pink:#f92da3; --fest-ink:#170510;
+  background:var(--fest-pink);color:var(--fest-ink);
+  border:2px solid var(--fest-ink);border-radius:26px;
+  padding:22px 20px 18px;box-shadow:0 3px 0 var(--navy);
+}
+.fest-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.fest-kicker{margin:0;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase}
+.fest-kicker b{font-weight:900}
+.fest-range{margin:0;font-weight:900;font-size:.92rem;white-space:nowrap}
+.fest h3{margin:10px 0 8px;font-size:clamp(1.7rem,6.4vw,2.3rem);line-height:1.05;font-weight:900;letter-spacing:-.02em;text-wrap:balance}
+.fest-lede{margin:0 0 8px;line-height:1.55;font-size:.96rem;max-width:52ch}
+.fest-group{margin:26px 0 2px;font-size:1.85rem;font-weight:900;letter-spacing:-.02em;line-height:1.05}
+.fest-row{
+  display:grid;grid-template-columns:72px 1fr auto;gap:12px;align-items:start;
+  padding:14px 0;border-top:2px solid var(--fest-ink);
+}
+.fest-date b{display:block;font-size:1.02rem;font-weight:900;line-height:1.1;white-space:nowrap}
+.fest-date span{display:block;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-top:2px}
+.fest-time{margin:1px 0 3px;font-weight:800;font-size:.86rem}
+.fest-main h5{margin:0;font-size:1.06rem;font-weight:900;line-height:1.25}
+.fest-sub{margin:4px 0 0;font-size:.9rem;line-height:1.45}
+.fest-book{
+  min-height:42px;padding:9px 16px;border-radius:999px;border:2px solid var(--fest-ink);
+  background:var(--fest-ink);color:#fff;font-weight:800;font-size:.86rem;white-space:nowrap;
+}
+.fest-book:active{transform:scale(.97)}
+.fest-note{margin:18px 0 0;font-size:.82rem;line-height:1.55;border-top:2px solid var(--fest-ink);padding-top:13px}
+@media(max-width:430px){
+  .fest{padding:20px 16px 16px}
+  .fest-row{grid-template-columns:70px 1fr;gap:10px}
+  .fest-date b{font-size:.95rem}
+  .fest-book{grid-column:2;justify-self:start;margin-top:2px}
+  .fest-group{font-size:1.6rem}
+}
+
 /* prenota */
 form.book{display:grid;gap:14px;margin-top:4px}
 .field label{display:block;font-size:.74rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);margin:0 0 7px}
@@ -279,7 +330,7 @@ nav.tabs button{
 nav.tabs button svg{width:22px;height:22px}
 nav.tabs button[aria-selected="true"]{color:#2a1d02;background:var(--mustard)}
 </style>
-</head>
+<script>(function(){var exp=new Date("2026-12-18T15:24:00+01:00").getTime();function check(){if(Date.now()>=exp){document.documentElement.innerHTML='<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Scaro Cafe</title></head><body style="font-family:system-ui,sans-serif;background:#10243e;color:#fff7e8;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center;padding:24px"><main><h1>Anteprima scaduta</h1><p>Questo link dimostrativo non è più attivo.</p></main></body>';}}document.addEventListener("DOMContentLoaded",check);setInterval(check,30000);})();</script></head>
 <body>
 <div class="app">
 
@@ -294,6 +345,8 @@ nav.tabs button[aria-selected="true"]{color:#2a1d02;background:var(--mustard)}
     <div class="lang" role="group" aria-label="Lingua / Language">
       <button type="button" data-lang="it" aria-pressed="true" aria-label="Italiano">IT</button>
       <button type="button" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
+      <button type="button" data-lang="fr" aria-pressed="false" aria-label="Français">FR</button>
+      <button type="button" data-lang="es" aria-pressed="false" aria-label="Español">ES</button>
     </div>
     <span class="status" id="statusPill" role="status"><span class="dot"></span><span id="statusText">…</span></span>
   </header>
@@ -325,17 +378,17 @@ nav.tabs button[aria-selected="true"]{color:#2a1d02;background:var(--mustard)}
     </div>
 
     <h2 class="section" id="tonightTitle">Stasera allo Scaro</h2>
-    <p class="lede">L'appuntamento in programma questa settimana.</p>
+    <p class="lede">È tempo di Scarofest IV: venti serate dal 18 dicembre al 6 gennaio, tra live, libri e karaoke.</p>
 
     <article class="event-card">
       <div class="body">
-        <span class="tag" id="eventTag">In programma</span>
-        <h3>Modestamente dal vivo</h3>
-        <p class="event-when">Domenica 20 dicembre 2026 · ore 20:00</p>
+        <span class="tag" id="eventTag">Scarofest IV</span>
+        <h3>Andrea Spirio Live</h3>
+        <p class="event-when">Domenica 20 dicembre 2026 · ore 21:30</p>
         <ul>
           <li>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-            <span><b>Andrea Spirìo</b>, in arte Modestamente, torna a suonare nella sua Agrigento.</span>
+            <span><b>Andrea Spirio</b> dal vivo per la terza serata di Scarofest IV.</span>
           </li>
           <li>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -343,12 +396,12 @@ nav.tabs button[aria-selected="true"]{color:#2a1d02;background:var(--mustard)}
           </li>
           <li>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M12 11v5"/></svg>
-            <span>Ingresso e dettagli da confermare con il locale.</span>
+            <span>Si comincia venerdì 18 dicembre con <b>Sohlu Collection</b>, poi sabato 19 <b>Kiro live set</b>.</span>
           </li>
         </ul>
         <div class="event-cta">
-          <button class="btn primary" data-goto="prenota" data-prefill-event="1">Prenota per domenica</button>
-          <button class="btn" data-goto="eventi">Tutte le serate</button>
+          <button class="btn primary" data-goto="prenota" data-book-date="2026-12-20" data-book-time="21:30" data-book-title="Andrea Spirio Live">Prenota per domenica</button>
+          <button class="btn" data-goto="eventi">Tutto il programma</button>
         </div>
       </div>
     </article>
@@ -381,6 +434,16 @@ nav.tabs button[aria-selected="true"]{color:#2a1d02;background:var(--mustard)}
         <span><a href="https://www.instagram.com/scaro.cafe/" target="_blank" rel="noopener" style="text-decoration:none">@scaro.cafe</a> · <a href="https://www.scaro.it/" target="_blank" rel="noopener" style="text-decoration:none">scaro.it</a></span></p>
       </div>
     </div>
+
+    <section class="about">
+      <h2>Chi è lo Scaro</h2>
+      <p class="souls"><span>Scaro Market</span><span>Scaro Cafe</span><span>Scaro Community</span></p>
+      <p>In Piazza Ravanusella 1, lo Scaro è caffè, cucina, musica dal vivo, libri, karaoke e incontri: le tre anime del logo — Market, Cafe e Community — che si tengono insieme.</p>
+      <p>Da anni la comunità di Scaro propone una visione diversa di quotidianità e partecipazione: Agrigento come spazio di cittadinanza attiva, dove riflettere e discutere dei problemi può trasformare il territorio.</p>
+      <p>Nel 2025 ha promosso «Agrigento a Distanza», un'indagine sui fuorisede agrigentini: 200 giovani tra i 18 e i 40 anni, tra identità, diritto a restare e voglia di tornare.</p>
+      <p>E a Scarofest IV il pomodoro si fa sugo: sugo di città, al gusto futuro, in venti serate di musica, libri e AperiBlablabla sulla città.</p>
+      <a class="btn" href="https://www.scaro.it/" target="_blank" rel="noopener">Scopri il progetto su scaro.it</a>
+    </section>
 
     <div class="pitch">
       <h4>Perché questa pagina?</h4>
@@ -457,28 +520,190 @@ nav.tabs button[aria-selected="true"]{color:#2a1d02;background:var(--mustard)}
   <!-- ============ EVENTI ============ -->
   <main class="screen" id="screen-eventi">
     <h2 class="section" style="margin-top:14px">Eventi</h2>
-    <p class="lede">Allo Scaro succedono un sacco di cose. Qui le trovi tutte, senza doverle inseguire.</p>
+    <p class="lede">Allo Scaro succedono un sacco di cose. Qui le trovi tutte, senza doverle inseguire: si parte da Scarofest IV.</p>
 
-    <article class="event-card">
-      <div class="body">
-        <span class="tag" id="eventTag2">In programma</span>
-        <h3>Modestamente dal vivo</h3>
-        <p class="event-when">Domenica 20 dicembre 2026 · ore 20:00</p>
-        <ul>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-            <span>Andrea Spirìo, in arte <b>Modestamente</b>, torna a suonare nella sua Agrigento.</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-            <span>Scaro Cafe, Piazza Ravanusella, Agrigento. Ingresso e dettagli da confermare con il locale.</span>
-          </li>
-        </ul>
-        <div class="event-cta">
-          <button class="btn primary" data-goto="prenota" data-prefill-event="1">Prenota il tuo posto</button>
-        </div>
+    <section class="fest" aria-label="Scarofest IV">
+      <div class="fest-head">
+        <p class="fest-kicker"><b>SCAROFEST</b> <span>IV edizione</span></p>
+        <p class="fest-range">18.12 — 06.01</p>
       </div>
-    </article>
+      <h3>Venti serate, dal 18 dicembre al 6 gennaio</h3>
+      <p class="fest-lede">Live, libri, AperiBlablabla, sfilata, tombola e karaoke: tutto il programma di Scarofest IV, giorno per giorno. Tocca Prenota sulla serata che vuoi e trovi il messaggio già pronto.</p>
+      <h4 class="fest-group">18 — 20 dicembre</h4>
+      <div class="fest-row">
+        <div class="fest-date"><b>ven 18</b><span>dic</span></div>
+        <div class="fest-main">
+          <p class="fest-time">21:00</p>
+          <h5>Sohlu Collection</h5>
+            <p class="fest-sub">Sfilata, Dj Park, Happy Barbie. Special Guest: Jesse the Maestro.</p>
+        </div>
+        <button class="fest-book" data-goto="prenota" data-book-date="2026-12-18" data-book-time="21:00" data-book-title="Sohlu Collection">Prenota</button>
+      </div>
+      <div class="fest-row">
+        <div class="fest-date"><b>sab 19</b><span>dic</span></div>
+        <div class="fest-main">
+          <p class="fest-time">21:30</p>
+          <h5>Kiro live set</h5>
+        </div>
+        <button class="fest-book" data-goto="prenota" data-book-date="2026-12-19" data-book-time="21:30" data-book-title="Kiro live set">Prenota</button>
+      </div>
+      <div class="fest-row">
+        <div class="fest-date"><b>dom 20</b><span>dic</span></div>
+        <div class="fest-main">
+          <p class="fest-time">21:30</p>
+          <h5>Andrea Spirio Live</h5>
+        </div>
+        <button class="fest-book" data-goto="prenota" data-book-date="2026-12-20" data-book-time="21:30" data-book-title="Andrea Spirio Live">Prenota</button>
+      </div>
+      <h4 class="fest-group">21 — 23 dicembre</h4>
+      <div class="fest-row">
+        <div class="fest-date"><b>lun 21</b><span>dic</span></div>
+        <div class="fest-main">
+          <p class="fest-time">19:00</p>
+          <h5>AperiBlablabla</h5>
+            <p class="fest-sub">Maura Gancitano e Andrea Colamedici incontrano il PattoxRestare</p>
+        </div>
+        <button class="fest-book" data-goto="prenota" data-book-date="2026-12-21" data-book-time="19:00" data-book-title="AperiBlablabla">Prenota</button>
+      </div>
+      <div class="fest-row">
+        <div class="fest-date"><b>mar 22</b><span>dic</span></div>
+        <div class="fest-main">
+          <p class="fest-time">17:00</p>
+          <h5>Presentazione libro “Io ero la numero 5”</h5>
+            <p class="fest-sub">Racconti delle donne palestinesi prigioniere nelle carceri israeliane, con Amal Khayal e Gabriel Illescas</p>
+        </div>
+        <button class="fest-book" data-goto="prenota" data-book-date="2026-12-22" data-book-time="17:00" data-book-title="Presentazione libro “Io ero la numero 5”">Prenota</button>
+      </div>
+      <div class="fest-row">
+        <div class="fest-date"><b>mer 23</b><span>dic</span></div>
+        <div class="fest-main">
+          <p class="fest-time">19:00</p>
+          <h5>Presentazione “Hasta el Final”</h5>
+            <p class="fest-sub">Podcast vincitore della 15a edizione del Premio Roberto Morrione</p>
+        </div>
+        <button class="fest-book" data-goto="prenota" data-book-date="2026-12-23" data-book-time="19:00" data-book-title="Presentazione “Hasta el Final”">Prenota</button>
+      </div>
+      <div class="fest-row">
+        <div class="fest-date"><b>mer 23</b><span>dic</span></div>
+        <div class="fest-main">
+          <p class="fest-time">21:00</p>
+          <h5>Alavò Live</h5>
+        </div>
+        <button class="fest-book" data-goto="prenota" data-book-date="2026-12-23" data-book-time="21:00" data-book-title="Alavò Live">Prenota</button>
+      </div>
+      <h4 class="fest-group">26 — 28 dicembre</h4>
+      <div class="fest-row">
+        <div class="fest-date"><b>sab 26</b><span>dic</span></div>
+        <div class="fest-main">
+          <p class="fest-time">21:00</p>
+          <h5>Tombola con karaoke</h5>
+        </div>
+        <button class="fest-book" data-goto="prenota" data-book-date="2026-12-26" data-book-time="21:00" data-book-title="Tombola con karaoke">Prenota</button>
+      </div>
+      <div class="fest-row">
+        <div class="fest-date"><b>dom 27</b><span>dic</span></div>
+        <div class="fest-main">
+          <p class="fest-time">19:00</p>
+          <h5>Presentazione “I Sepolti Vivi”</h5>
+            <p class="fest-sub">Di e con Giacomo La Russa</p>
+        </div>
+        <button class="fest-book" data-goto="prenota" data-book-date="2026-12-27" data-book-time="19:00" data-book-title="Presentazione “I Sepolti Vivi”">Prenota</button>
+      </div>
+      <div class="fest-row">
+        <div class="fest-date"><b>dom 27</b><span>dic</span></div>
+        <div class="fest-main">
+          <p class="fest-time">21:00</p>
+          <h5>Radio Beirut in The Cave</h5>
+        </div>
+        <button class="fest-book" data-goto="prenota" data-book-date="2026-12-27" data-book-time="21:00" data-book-title="Radio Beirut in The Cave">Prenota</button>
+      </div>
+      <div class="fest-row">
+        <div class="fest-date"><b>lun 28</b><span>dic</span></div>
+        <div class="fest-main">
+          <p class="fest-time">20:00</p>
+          <h5>Presentazione libro Ibrah</h5>
+        </div>
+        <button class="fest-book" data-goto="prenota" data-book-date="2026-12-28" data-book-time="20:00" data-book-title="Presentazione libro Ibrah">Prenota</button>
+      </div>
+      <div class="fest-row">
+        <div class="fest-date"><b>lun 28</b><span>dic</span></div>
+        <div class="fest-main">
+          <p class="fest-time">22:00</p>
+          <h5>Martina Lombardo feat Nana Scarto</h5>
+        </div>
+        <button class="fest-book" data-goto="prenota" data-book-date="2026-12-28" data-book-time="22:00" data-book-title="Martina Lombardo feat Nana Scarto">Prenota</button>
+      </div>
+      <h4 class="fest-group">29 — 31 dicembre</h4>
+      <div class="fest-row">
+        <div class="fest-date"><b>mar 29</b><span>dic</span></div>
+        <div class="fest-main">
+          <p class="fest-time">19:00</p>
+          <h5>AperiBlablabla</h5>
+            <p class="fest-sub">Una città connessa</p>
+        </div>
+        <button class="fest-book" data-goto="prenota" data-book-date="2026-12-29" data-book-time="19:00" data-book-title="AperiBlablabla">Prenota</button>
+      </div>
+      <div class="fest-row">
+        <div class="fest-date"><b>mar 29</b><span>dic</span></div>
+        <div class="fest-main">
+          <p class="fest-time">22:00</p>
+          <h5>Durango Live</h5>
+        </div>
+        <button class="fest-book" data-goto="prenota" data-book-date="2026-12-29" data-book-time="22:00" data-book-title="Durango Live">Prenota</button>
+      </div>
+      <div class="fest-row">
+        <div class="fest-date"><b>mer 30</b><span>dic</span></div>
+        <div class="fest-main">
+          <p class="fest-time">19:00</p>
+          <h5>AperiBlablabla</h5>
+            <p class="fest-sub">Una città universitaria</p>
+        </div>
+        <button class="fest-book" data-goto="prenota" data-book-date="2026-12-30" data-book-time="19:00" data-book-title="AperiBlablabla">Prenota</button>
+      </div>
+      <div class="fest-row">
+        <div class="fest-date"><b>mer 30</b><span>dic</span></div>
+        <div class="fest-main">
+          <p class="fest-time">21:30</p>
+          <h5>Dixit</h5>
+        </div>
+        <button class="fest-book" data-goto="prenota" data-book-date="2026-12-30" data-book-time="21:30" data-book-title="Dixit">Prenota</button>
+      </div>
+      <div class="fest-row">
+        <div class="fest-date"><b>gio 31</b><span>dic</span></div>
+        <div class="fest-main">
+          <p class="fest-time">orario da confermare</p>
+          <h5>Concertino di capodanno</h5>
+        </div>
+        <button class="fest-book" data-goto="prenota" data-book-date="2026-12-31" data-book-title="Concertino di capodanno">Prenota</button>
+      </div>
+      <h4 class="fest-group">2 — 4 gennaio</h4>
+      <div class="fest-row">
+        <div class="fest-date"><b>sab 2</b><span>gen</span></div>
+        <div class="fest-main">
+          <p class="fest-time">21:00</p>
+          <h5>Karaoke</h5>
+        </div>
+        <button class="fest-book" data-goto="prenota" data-book-date="2027-01-02" data-book-time="21:00" data-book-title="Karaoke">Prenota</button>
+      </div>
+      <div class="fest-row">
+        <div class="fest-date"><b>dom 3</b><span>gen</span></div>
+        <div class="fest-main">
+          <p class="fest-time">orario da confermare</p>
+          <h5>Presentazione Gianluca Amadori</h5>
+        </div>
+        <button class="fest-book" data-goto="prenota" data-book-date="2027-01-03" data-book-title="Presentazione Gianluca Amadori">Prenota</button>
+      </div>
+      <div class="fest-row">
+        <div class="fest-date"><b>lun 4</b><span>gen</span></div>
+        <div class="fest-main">
+          <p class="fest-time">19:00</p>
+          <h5>AperiBlablabla</h5>
+            <p class="fest-sub">Una città Sportiva</p>
+        </div>
+        <button class="fest-book" data-goto="prenota" data-book-date="2027-01-04" data-book-time="19:00" data-book-title="AperiBlablabla">Prenota</button>
+      </div>
+      <p class="fest-note">Programma dal post di @scaro.cafe. Dove l'orario non è indicato, è ancora da confermare con il locale.</p>
+    </section>
 
     <h2 class="section">Ogni settimana</h2>
     <p class="lede">L'appuntamento fisso, o quasi, delle serate allo Scaro.</p>
@@ -586,7 +811,7 @@ nav.tabs button[aria-selected="true"]{color:#2a1d02;background:var(--mustard)}
       <div class="field">
         <label for="fDay">Giorno</label>
         <input id="fDay" type="date">
-        <p class="note" style="margin-top:7px">Chiuso lunedì e martedì: prenotabile da mercoledì a domenica.</p>
+        <p class="note" style="margin-top:7px">Chiuso lunedì e martedì, tranne le serate di Scarofest IV: per quelle la prenotazione resta aperta.</p>
       </div>
       <div class="field">
         <label for="fNotes">Note <span style="text-transform:none;letter-spacing:0;font-weight:600;color:var(--faint)">(facoltative)</span></label>
@@ -680,14 +905,10 @@ nav.tabs button[aria-selected="true"]{color:#2a1d02;background:var(--mustard)}
     "Prenota un tavolo": "Book a table",
     "Arrivare": "Directions",
     "Stasera allo Scaro": "Tonight at Scaro",
-    "L'appuntamento in programma questa settimana.": "This week's event.",
+    "È tempo di Scarofest IV: venti serate dal 18 dicembre al 6 gennaio, tra live, libri e karaoke.": "It's Scarofest IV time: twenty nights from 18 December to 6 January, with live music, books and karaoke.",
     "In programma": "Coming up",
-    "Modestamente dal vivo": "Modestamente live",
-    "Domenica 20 dicembre 2026 · ore 20:00": "Sunday 20 December 2026 · 20:00",
-    ", in arte Modestamente, torna a suonare nella sua Agrigento.": ", aka Modestamente, is back playing in his hometown of Agrigento.",
-    "Ingresso e dettagli da confermare con il locale.": "Entry and details to be confirmed with the venue.",
     "Prenota per domenica": "Book for Sunday",
-    "Tutte le serate": "All the nights",
+    "Tutto il programma": "Full programme",
     "È venerdì:": "It's Friday:",
     "stasera di solito c'è l'": "tonight usually means",
     ", dalle 22:00 circa. Conferma della serata su": ", from around 22:00. Check tonight is on at",
@@ -744,10 +965,7 @@ nav.tabs button[aria-selected="true"]{color:#2a1d02;background:var(--mustard)}
     "senza ristampare nulla": "without reprinting a thing",
     "Demo privata: menù e orari da confermare con il locale prima della pubblicazione.": "Private demo: menu and opening hours to be confirmed with the venue before publishing.",
     "Eventi": "Events",
-    "Allo Scaro succedono un sacco di cose. Qui le trovi tutte, senza doverle inseguire.": "All sorts of things happen at Scaro. Here you will find them all, without having to chase them down.",
-    "Andrea Spirìo, in arte": "Andrea Spirìo, aka",
-    ", torna a suonare nella sua Agrigento.": ", is back playing in his hometown of Agrigento.",
-    "Scaro Cafe, Piazza Ravanusella, Agrigento. Ingresso e dettagli da confermare con il locale.": "Scaro Cafe, Piazza Ravanusella, Agrigento. Entry and details to be confirmed with the venue.",
+    "Allo Scaro succedono un sacco di cose. Qui le trovi tutte, senza doverle inseguire: si parte da Scarofest IV.": "All sorts of things happen at Scaro. Here you will find them all, without having to chase them down: starting with Scarofest IV.",
     "Prenota il tuo posto": "Book your spot",
     "Ogni settimana": "Every week",
     "L'appuntamento fisso, o quasi, delle serate allo Scaro.": "The regular, or almost regular, Scaro night.",
@@ -799,7 +1017,7 @@ nav.tabs button[aria-selected="true"]{color:#2a1d02;background:var(--mustard)}
     "Una persona in più": "One person more",
     "Ora": "Time",
     "Giorno": "Day",
-    "Chiuso lunedì e martedì: prenotabile da mercoledì a domenica.": "Closed on Mondays and Tuesdays: bookable from Wednesday to Sunday.",
+    "Chiuso lunedì e martedì, tranne le serate di Scarofest IV: per quelle la prenotazione resta aperta.": "Closed on Mondays and Tuesdays: bookable from Wednesday to Sunday.",
     "Note": "Notes",
     "(facoltative)": "(optional)",
     "Es. Tavolo vicino al palco, siamo in ritardo di dieci minuti…": "E.g. Table near the stage, we will be ten minutes late…",
@@ -810,14 +1028,452 @@ nav.tabs button[aria-selected="true"]{color:#2a1d02;background:var(--mustard)}
     "Chiama": "Call",
     "ci vediamo in piazza": "see you in the piazza",
     "Demo privata preparata da Peppe. Foto da sostituire con quelle del locale prima della pubblicazione.": "Private demo prepared by Peppe. Photos to be replaced with the venue's own before publishing.",
+    "Domenica 20 dicembre 2026 · ore 21:30": "Sunday 20 December 2026 · 21:30",
+    "dal vivo per la terza serata di Scarofest IV.": "live for the third night of Scarofest IV.",
+    "Si comincia venerdì 18 dicembre con": "It all starts on Friday 18 December with",
+    ", poi sabato 19": ", then Saturday 19",
+    "IV edizione": "4th edition",
+    "Venti serate, dal 18 dicembre al 6 gennaio": "Twenty nights, from 18 December to 6 January",
+    "Live, libri, AperiBlablabla, sfilata, tombola e karaoke: tutto il programma di Scarofest IV, giorno per giorno. Tocca Prenota sulla serata che vuoi e trovi il messaggio già pronto.": "Live music, books, AperiBlablabla, a fashion show, tombola and karaoke: the full Scarofest IV programme, day by day. Tap Book on the night you want and the message is ready to send.",
+    "Programma dal post di @scaro.cafe. Dove l'orario non è indicato, è ancora da confermare con il locale.": "Programme from the @scaro.cafe post. Where no time is shown, it is still to be confirmed with the venue.",
+    "orario da confermare": "time to be confirmed",
+    "18 — 20 dicembre": "18 — 20 December",
+    "21 — 23 dicembre": "21 — 23 December",
+    "26 — 28 dicembre": "26 — 28 December",
+    "29 — 31 dicembre": "29 — 31 December",
+    "2 — 4 gennaio": "2 — 4 January",
+    "ven 18": "Fri 18",
+    "dic": "Dec",
+    "Sfilata, Dj Park, Happy Barbie. Special Guest: Jesse the Maestro.": "Fashion show, Dj Park, Happy Barbie. Special Guest: Jesse the Maestro.",
+    "sab 19": "Sat 19",
+    "dom 20": "Sun 20",
+    "lun 21": "Mon 21",
+    "Maura Gancitano e Andrea Colamedici incontrano il PattoxRestare": "Maura Gancitano and Andrea Colamedici meet PattoxRestare",
+    "mar 22": "Tue 22",
+    "Racconti delle donne palestinesi prigioniere nelle carceri israeliane, con Amal Khayal e Gabriel Illescas": "Stories of Palestinian women prisoners in Israeli prisons, with Amal Khayal and Gabriel Illescas",
+    "mer 23": "Wed 23",
+    "Podcast vincitore della 15a edizione del Premio Roberto Morrione": "Podcast winner of the 15th Premio Roberto Morrione",
+    "sab 26": "Sat 26",
+    "dom 27": "Sun 27",
+    "Di e con Giacomo La Russa": "By and with Giacomo La Russa",
+    "lun 28": "Mon 28",
+    "mar 29": "Tue 29",
+    "Una città connessa": "A connected city",
+    "mer 30": "Wed 30",
+    "Una città universitaria": "A university city",
+    "gio 31": "Thu 31",
+    "sab 2": "Sat 2",
+    "gen": "Jan",
+    "dom 3": "Sun 3",
+    "lun 4": "Mon 4",
+    "Una città Sportiva": "A sporting city",
+    "Chi è lo Scaro": "Who Scaro is",
+    "In Piazza Ravanusella 1, lo Scaro è caffè, cucina, musica dal vivo, libri, karaoke e incontri: le tre anime del logo — Market, Cafe e Community — che si tengono insieme.": "In Piazza Ravanusella 1, Scaro is coffee, food, live music, books, karaoke and gatherings: the three souls of the logo — Market, Cafe and Community — holding together.",
+    "Da anni la comunità di Scaro propone una visione diversa di quotidianità e partecipazione: Agrigento come spazio di cittadinanza attiva, dove riflettere e discutere dei problemi può trasformare il territorio.": "For years the Scaro community has championed a different vision of everyday life and participation: Agrigento as a space of active citizenship, where reflecting on and discussing problems can transform the territory.",
+    "Nel 2025 ha promosso «Agrigento a Distanza», un'indagine sui fuorisede agrigentini: 200 giovani tra i 18 e i 40 anni, tra identità, diritto a restare e voglia di tornare.": "In 2025 it promoted “Agrigento a Distanza”, a survey of Agrigentini living away from home: 200 young people aged 18 to 40, between identity, the right to stay and the desire to return.",
+    "E a Scarofest IV il pomodoro si fa sugo: sugo di città, al gusto futuro, in venti serate di musica, libri e AperiBlablabla sulla città.": "And at Scarofest IV the tomato becomes sauce: city sauce, with a taste of the future, across twenty nights of music, books and AperiBlablabla about the city.",
+    "Scopri il progetto su scaro.it": "Discover the project at scaro.it",
     "Sezioni": "Sections",
     "Stasera": "Tonight",
     "Prenota": "Book"
   };
+  var FR = {
+    "Logo dello Scaro: pomodoro rosso sorridente con stella blu": "Logo du Scaro : une tomate rouge souriante avec une étoile bleue",
+    "Il banco dello Scaro Cafe di sera, con l'insegna luminosa SCARO a lettere colorate": "Le comptoir du Scaro Cafe le soir, avec l'enseigne SCARO allumée en lettres colorées",
+    "Siamo il bar più": "Nous sommes le bar le plus",
+    "scarso": "nul",
+    "Questa settimana allo Scaro": "Cette semaine au Scaro",
+    "di Agrigento, ma da noi succedono un sacco di cose.": "d'Agrigente, mais il s'y passe plein de choses.",
+    "Musica, panini, drink e serate in piazza. Tutto quello che succede allo Scaro, in un unico posto.": "Musique, sandwichs, boissons et soirées sur la place. Tout ce qui se passe au Scaro, au même endroit.",
+    "Prenota un tavolo": "Réserver une table",
+    "Arrivare": "Itinéraire",
+    "Stasera allo Scaro": "Ce soir au Scaro",
+    "È tempo di Scarofest IV: venti serate dal 18 dicembre al 6 gennaio, tra live, libri e karaoke.": "C'est l'heure de Scarofest IV : vingt soirées du 18 décembre au 6 janvier, entre concerts, livres et karaoké.",
+    "In programma": "Au programme",
+    "Prenota per domenica": "Réserver pour dimanche",
+    "Tutto il programma": "Tout le programme",
+    "È venerdì:": "C'est vendredi :",
+    "stasera di solito c'è l'": "ce soir, c'est d'habitude l'",
+    ", dalle 22:00 circa. Conferma della serata su": ", à partir de 22h environ. Confirme la soirée sur",
+    "Orari": "Horaires",
+    "Lunedì": "Lundi",
+    "Martedì": "Mardi",
+    "Mercoledì": "Mercredi",
+    "Giovedì": "Jeudi",
+    "Venerdì": "Vendredi",
+    "Sabato": "Samedi",
+    "Domenica": "Dimanche",
+    "Chiuso": "Fermé",
+    "Dove siamo": "Où nous trouver",
+    "Agrigento, in pieno centro": "Agrigente, en plein centre",
+    "Contatti": "Contacts",
+    "Perché questa pagina?": "Pourquoi cette page ?",
+    "Oggi menu, serate e prenotazioni vivono tra Instagram e passaparola. Qui starebbero": "Aujourd'hui, menu, soirées et réservations vivent entre Instagram et le bouche-à-oreille. Ici, ils seraient",
+    "sempre aggiornati in un unico posto": "toujours à jour au même endroit",
+    ", aperti dal QR sul tavolo: niente da scaricare, funziona su ogni telefono.": ", ouverts depuis le QR sur la table : rien à télécharger, ça marche sur tous les téléphones.",
+    "Orari da confermare con il locale.": "Horaires à confirmer auprès du lieu.",
+    "Lo stesso menù che trovi sul tavolo, sempre a portata di telefono.": "Le même menu que sur la table, toujours sur ton téléphone.",
+    "Filtra il menu": "Filtrer le menu",
+    "Tutto": "Tout",
+    "Panini del muratore": "Sandwichs du maçon",
+    "Da stuzzicare": "À grignoter",
+    "Da bere": "À boire",
+    "100% scottona · carne di qualità": "100 % scottona · viande de qualité",
+    "Il nostro cheeseburger": "Notre cheeseburger",
+    "Scottona, cheddar fuso, bacon croccante, cipolla caramellata, lattuga, pomodoro fresco, cetriolini, salsa burger.": "Scottona, cheddar fondu, bacon croustillant, oignon caramélisé, laitue, tomate fraîche, cornichons, sauce burger.",
+    "Scottona, melanzane grigliate, pesto di pomodori secchi, primo sale locale, rucola fresca.": "Scottona, aubergines grillées, pesto de tomates séchées, primo sale local, roquette fraîche.",
+    "La nostra smash": "Notre smash",
+    "Hamburger smashato, cheddar fuso, bacon croccante, cipolla caramellata, lattuga fresca, maionese.": "Burger smashé, cheddar fondu, bacon croustillant, oignon caramélisé, laitue fraîche, mayonnaise.",
+    "Scottona, gorgonzola cremoso, cipolla caramellata, rucola fresca, maionese.": "Scottona, gorgonzola crémeux, oignon caramélisé, roquette fraîche, mayonnaise.",
+    "Hamburger, formaggio spalmabile, rucola, ciliegino, zucchine grigliate e marinate.": "Burger, fromage à tartiner, roquette, tomates cerises, courgettes grillées marinées.",
+    "Contorno a scelta: patatine o panelle": "Accompagnement au choix : frites ou panelle",
+    "Compreso con ogni hamburger": "Compris avec chaque hamburger",
+    "Pane fresco · porzioni serie": "Pain frais · portions généreuses",
+    "Panelle, sale e limone.": "Panelle, sel et citron.",
+    "Salsiccia e cipolla caramellata.": "Saucisse et oignon caramélisé.",
+    "Vegetariano": "Végétarien",
+    "Pesto di pomodori secchi, melanzane grigliate, feta, rucola.": "Pesto de tomates séchées, aubergines grillées, feta, roquette.",
+    "Acciughe, pomodori, primo sale siciliano, olio evo, origano, pepe nero.": "Anchois, tomates, primo sale sicilien, huile d'olive extra vierge, origan, poivre noir.",
+    "Pollo alla piastra, cheddar, bacon, cipolla caramellata, lattuga, maionese.": "Poulet grillé, cheddar, bacon, oignon caramélisé, laitue, mayonnaise.",
+    "Coscia di pollo panata alla palermitana, lattuga, maionese.": "Cuisse de poulet panée à la palermitaine, laitue, mayonnaise.",
+    "Tofu marinato, feta greca, pomodoro, rucola, hummus di ceci e prezzemolo.": "Tofu mariné, feta grecque, tomate, roquette, houmous de pois chiches et persil.",
+    "Birra alla spina": "Bière pression",
+    "Vino": "Vin",
+    "Cocktail con arrangiato": "Cocktail à l'arrangiato",
+    "prezzi da confermare": "prix à confirmer",
+    "Il menu, finalmente in un posto solo": "Le menu, enfin au même endroit",
+    "Oggi il menu dello Scaro": "Aujourd'hui, le menu du Scaro",
+    "non si trova online in un unico posto": "est introuvable en ligne au même endroit",
+    ". Qui starebbe sempre aggiornato: si cambia una voce o un prezzo e lo vedono tutti,": ". Ici, il serait toujours à jour : on change un plat ou un prix et tout le monde le voit,",
+    "senza ristampare nulla": "sans rien réimprimer",
+    "Demo privata: menù e orari da confermare con il locale prima della pubblicazione.": "Démo privée : menu et horaires à confirmer auprès du lieu avant publication.",
+    "Eventi": "Événements",
+    "Allo Scaro succedono un sacco di cose. Qui le trovi tutte, senza doverle inseguire: si parte da Scarofest IV.": "Au Scaro, il se passe plein de choses. Tu les trouves toutes ici, sans avoir à les courir après : on commence par Scarofest IV.",
+    "Prenota il tuo posto": "Réserve ta place",
+    "Ogni settimana": "Chaque semaine",
+    "L'appuntamento fisso, o quasi, delle serate allo Scaro.": "Le rendez-vous fixe, ou presque, des soirées au Scaro.",
+    "Quasi ogni venerdì": "Presque chaque vendredi",
+    "Quasi ogni venerdì, dalle 22:00 circa. Conferma della serata su": "Presque chaque vendredi, à partir de 22h environ. Confirme la soirée sur",
+    "Serate passate": "Soirées passées",
+    "Così si presenterebbe il calendario: le serate già fatte restano visibili, con la loro data.": "Voilà à quoi ressemblerait le calendrier : les soirées déjà passées restent visibles, avec leur date.",
+    "Dic 2026": "Déc. 2026",
+    "Già passata": "Déjà passée",
+    "Sabato 5 dicembre 2026 · pop rock & more.": "Samedi 5 décembre 2026 · pop rock & more.",
+    "Sabato 21 novembre 2026.": "Samedi 21 novembre 2026.",
+    "Le serate dello Scaro": "Les soirées du Scaro",
+    "Le locandine vere delle ultime serate. Tocca una foto per aprire il post su Instagram.": "Les vraies affiches des dernières soirées. Touche une photo pour ouvrir le post sur Instagram.",
+    "Locandina di Gianklò selector allo Scaro Cafe, 5 dicembre": "Affiche de Gianklò selector au Scaro Cafe, 5 décembre",
+    "5 dicembre 2026 · pop, rock & more": "5 décembre 2026 · pop, rock & more",
+    "Locandina Such a boomer allo Scaro Cafe, 28 novembre": "Affiche Such a boomer au Scaro Cafe, 28 novembre",
+    "28 novembre 2026": "28 novembre 2026",
+    "Locandina International Karaoke Night allo Scaro Cafe, 21 novembre": "Affiche International Karaoke Night au Scaro Cafe, 21 novembre",
+    "21 novembre 2026": "21 novembre 2026",
+    "Locandina Una serata figa con Nana Scarto allo Scaro Cafe, 20 novembre": "Affiche Una serata figa avec Nana Scarto au Scaro Cafe, 20 novembre",
+    "Nana Scarto dj set": "Nana Scarto DJ set",
+    "20 novembre 2026": "20 novembre 2026",
+    "Locandina Halloween version allo Scaro Cafe, 31 ottobre": "Affiche Halloween version au Scaro Cafe, 31 octobre",
+    "31 ottobre 2026": "31 octobre 2026",
+    "Locandina Aperitivo allo Scaro Cafe, 24 ottobre": "Affiche Aperitivo au Scaro Cafe, 24 octobre",
+    "Aperitivo con Radio Beirut": "Aperitivo avec Radio Beirut",
+    "24 ottobre 2026": "24 octobre 2026",
+    "Locandina Radio Beirut allo Scaro Cafe, 26 settembre": "Affiche Radio Beirut au Scaro Cafe, 26 septembre",
+    "26 settembre 2026": "26 septembre 2026",
+    "Locandina Goodfellaz live in Scaro, 19 settembre": "Affiche Goodfellaz live au Scaro, 19 septembre",
+    "19 settembre 2026": "19 septembre 2026",
+    "Locandine di esempio da @scaro.cafe: da confermare con il locale prima della pubblicazione.": "Affiches d'exemple de @scaro.cafe : à confirmer auprès du lieu avant publication.",
+    "I formati dello Scaro": "Les formats du Scaro",
+    "Le prossime serate sono in arrivo: intanto, ecco cosa succede di solito da queste parti.": "Les prochaines soirées arrivent : en attendant, voici ce qui se passe d'habitude par ici.",
+    "Musica": "Musique",
+    "Concerti e selezioni musicali: la colonna sonora delle serate in piazza.": "Concerts et sélections musicales : la bande-son des soirées sur la place.",
+    "Cultura": "Culture",
+    "Incontri, presentazioni e discussioni: lo Scaro è anche un luogo dove si parla della città.": "Rencontres, présentations et discussions : le Scaro est aussi un lieu où l'on parle de la ville.",
+    "Serate in piazza": "Soirées sur la place",
+    "Feste, iniziative e appuntamenti di quartiere, con Piazza Ravanusella che si riempie.": "Fêtes, initiatives et rendez-vous de quartier, avec la Piazza Ravanusella qui se remplit.",
+    "Piazza Ravanusella piena di gente di sera, durante una serata allo Scaro Cafe": "La Piazza Ravanusella pleine de monde le soir, pendant une soirée au Scaro Cafe",
+    "Una serata in Piazza Ravanusella.": "Une soirée sur la Piazza Ravanusella.",
+    "Demo privata: eventi da confermare con il locale prima della pubblicazione.": "Démo privée : événements à confirmer auprès du lieu avant publication.",
+    "Compila in dieci secondi: si apre WhatsApp con il messaggio già pronto, lo invii tu.": "Remplis en dix secondes : WhatsApp s'ouvre avec le message déjà prêt, c'est toi qui l'envoies.",
+    "Il tuo nome": "Ton nom",
+    "Es. Peppe": "Ex. Peppe",
+    "Persone": "Personnes",
+    "Una persona in meno": "Une personne de moins",
+    "Una persona in più": "Une personne de plus",
+    "Ora": "Heure",
+    "Giorno": "Jour",
+    "Chiuso lunedì e martedì, tranne le serate di Scarofest IV: per quelle la prenotazione resta aperta.": "Fermé le lundi et le mardi, sauf les soirées de Scarofest IV : pour celles-ci, la réservation reste ouverte.",
+    "Note": "Notes",
+    "(facoltative)": "(facultatives)",
+    "Es. Tavolo vicino al palco, siamo in ritardo di dieci minuti…": "Ex. Table près de la scène, on aura dix minutes de retard…",
+    "Messaggio WhatsApp": "Message WhatsApp",
+    "Invia su WhatsApp": "Envoyer sur WhatsApp",
+    "Scrivi il nome e scegli il giorno per attivare il pulsante.": "Écris ton nom et choisis le jour pour activer le bouton.",
+    "Mappa": "Carte",
+    "Chiama": "Appeler",
+    "ci vediamo in piazza": "on se voit sur la place",
+    "Demo privata preparata da Peppe. Foto da sostituire con quelle del locale prima della pubblicazione.": "Démo privée préparée par Peppe. Photos à remplacer par celles du lieu avant publication.",
+    "Domenica 20 dicembre 2026 · ore 21:30": "Dimanche 20 décembre 2026 · 21h30",
+    "dal vivo per la terza serata di Scarofest IV.": "en concert pour la troisième soirée de Scarofest IV.",
+    "Si comincia venerdì 18 dicembre con": "On commence le vendredi 18 décembre avec",
+    ", poi sabato 19": ", puis samedi 19",
+    "IV edizione": "IVe édition",
+    "Venti serate, dal 18 dicembre al 6 gennaio": "Vingt soirées, du 18 décembre au 6 janvier",
+    "Live, libri, AperiBlablabla, sfilata, tombola e karaoke: tutto il programma di Scarofest IV, giorno per giorno. Tocca Prenota sulla serata che vuoi e trovi il messaggio già pronto.": "Concerts, livres, AperiBlablabla, défilé, tombola et karaoké : tout le programme de Scarofest IV, jour par jour. Touche Réserver sur la soirée que tu veux et le message est déjà prêt.",
+    "Programma dal post di @scaro.cafe. Dove l'orario non è indicato, è ancora da confermare con il locale.": "Programme tiré du post de @scaro.cafe. Quand l'horaire n'est pas indiqué, il reste à confirmer auprès du lieu.",
+    "orario da confermare": "horaire à confirmer",
+    "18 — 20 dicembre": "18 — 20 décembre",
+    "21 — 23 dicembre": "21 — 23 décembre",
+    "26 — 28 dicembre": "26 — 28 décembre",
+    "29 — 31 dicembre": "29 — 31 décembre",
+    "2 — 4 gennaio": "2 — 4 janvier",
+    "ven 18": "ven. 18",
+    "dic": "déc.",
+    "Sfilata, Dj Park, Happy Barbie. Special Guest: Jesse the Maestro.": "Défilé, Dj Park, Happy Barbie. Invité spécial : Jesse the Maestro.",
+    "sab 19": "sam. 19",
+    "dom 20": "dim. 20",
+    "lun 21": "lun. 21",
+    "Maura Gancitano e Andrea Colamedici incontrano il PattoxRestare": "Maura Gancitano et Andrea Colamedici rencontrent le PattoxRestare",
+    "mar 22": "mar. 22",
+    "Racconti delle donne palestinesi prigioniere nelle carceri israeliane, con Amal Khayal e Gabriel Illescas": "Récits des femmes palestiniennes prisonnières dans les prisons israéliennes, avec Amal Khayal et Gabriel Illescas",
+    "mer 23": "mer. 23",
+    "Podcast vincitore della 15a edizione del Premio Roberto Morrione": "Podcast lauréat de la 15e édition du Premio Roberto Morrione",
+    "sab 26": "sam. 26",
+    "dom 27": "dim. 27",
+    "Di e con Giacomo La Russa": "De et avec Giacomo La Russa",
+    "lun 28": "lun. 28",
+    "mar 29": "mar. 29",
+    "Una città connessa": "Une ville connectée",
+    "mer 30": "mer. 30",
+    "Una città universitaria": "Une ville universitaire",
+    "gio 31": "jeu. 31",
+    "sab 2": "sam. 2",
+    "gen": "janv.",
+    "dom 3": "dim. 3",
+    "lun 4": "lun. 4",
+    "Una città Sportiva": "Une ville sportive",
+    "Sezioni": "Sections",
+    "Stasera": "Ce soir",
+    "Prenota": "Réserver",
+    "Chi è lo Scaro": "Qui est le Scaro",
+    "In Piazza Ravanusella 1, lo Scaro è caffè, cucina, musica dal vivo, libri, karaoke e incontri: le tre anime del logo — Market, Cafe e Community — che si tengono insieme.": "Sur la Piazza Ravanusella 1, le Scaro, c'est café, cuisine, musique live, livres, karaoké et rencontres : les trois âmes du logo — Market, Cafe et Community — qui tiennent ensemble.",
+    "Da anni la comunità di Scaro propone una visione diversa di quotidianità e partecipazione: Agrigento come spazio di cittadinanza attiva, dove riflettere e discutere dei problemi può trasformare il territorio.": "Depuis des années, la communauté du Scaro défend une autre vision du quotidien et de la participation : Agrigente comme espace de citoyenneté active, où réfléchir aux problèmes et en discuter peut transformer le territoire.",
+    "Nel 2025 ha promosso «Agrigento a Distanza», un'indagine sui fuorisede agrigentini: 200 giovani tra i 18 e i 40 anni, tra identità, diritto a restare e voglia di tornare.": "En 2025, elle a porté « Agrigento a Distanza », une enquête sur les Agrigentins partis vivre ailleurs : 200 jeunes de 18 à 40 ans, entre identité, droit de rester et envie de revenir.",
+    "E a Scarofest IV il pomodoro si fa sugo: sugo di città, al gusto futuro, in venti serate di musica, libri e AperiBlablabla sulla città.": "Et à Scarofest IV, la tomate devient sauce : sauce de ville, au goût du futur, en vingt soirées de musique, de livres et d'AperiBlablabla sur la ville.",
+    "Scopri il progetto su scaro.it": "Découvre le projet sur scaro.it",
+    "Menu": "Menu",
+  };
+  var ES = {
+    "Logo dello Scaro: pomodoro rosso sorridente con stella blu": "Logo de Scaro: un tomate rojo sonriente con una estrella azul",
+    "Il banco dello Scaro Cafe di sera, con l'insegna luminosa SCARO a lettere colorate": "La barra de Scaro Cafe por la noche, con el rótulo SCARO encendido en letras de colores",
+    "Siamo il bar più": "Somos el bar más",
+    "scarso": "escaso",
+    "Questa settimana allo Scaro": "Esta semana en Scaro",
+    "di Agrigento, ma da noi succedono un sacco di cose.": "de Agrigento, pero aquí pasan un montón de cosas.",
+    "Musica, panini, drink e serate in piazza. Tutto quello che succede allo Scaro, in un unico posto.": "Música, bocadillos, copas y noches en la plaza. Todo lo que pasa en Scaro, en un solo sitio.",
+    "Prenota un tavolo": "Reservar una mesa",
+    "Arrivare": "Cómo llegar",
+    "Stasera allo Scaro": "Esta noche en Scaro",
+    "È tempo di Scarofest IV: venti serate dal 18 dicembre al 6 gennaio, tra live, libri e karaoke.": "Es tiempo de Scarofest IV: veinte noches del 18 de diciembre al 6 de enero, entre conciertos, libros y karaoke.",
+    "In programma": "En programa",
+    "Prenota per domenica": "Reservar para el domingo",
+    "Tutto il programma": "Todo el programa",
+    "È venerdì:": "Es viernes:",
+    "stasera di solito c'è l'": "esta noche suele haber",
+    ", dalle 22:00 circa. Conferma della serata su": ", desde las 22:00 aproximadamente. Confirma la noche en",
+    "Orari": "Horarios",
+    "Lunedì": "Lunes",
+    "Martedì": "Martes",
+    "Mercoledì": "Miércoles",
+    "Giovedì": "Jueves",
+    "Venerdì": "Viernes",
+    "Sabato": "Sábado",
+    "Domenica": "Domingo",
+    "Chiuso": "Cerrado",
+    "Dove siamo": "Dónde estamos",
+    "Agrigento, in pieno centro": "Agrigento, en pleno centro",
+    "Contatti": "Contactos",
+    "Perché questa pagina?": "¿Por qué esta página?",
+    "Oggi menu, serate e prenotazioni vivono tra Instagram e passaparola. Qui starebbero": "Hoy el menú, las noches y las reservas viven entre Instagram y el boca a boca. Aquí estarían",
+    "sempre aggiornati in un unico posto": "siempre actualizados en un solo sitio",
+    ", aperti dal QR sul tavolo: niente da scaricare, funziona su ogni telefono.": ", abiertos desde el QR de la mesa: nada que descargar, funciona en cualquier teléfono.",
+    "Orari da confermare con il locale.": "Horarios por confirmar con el local.",
+    "Lo stesso menù che trovi sul tavolo, sempre a portata di telefono.": "El mismo menú que encuentras en la mesa, siempre en tu teléfono.",
+    "Filtra il menu": "Filtrar el menú",
+    "Tutto": "Todo",
+    "Panini del muratore": "Bocadillos del albañil",
+    "Da stuzzicare": "Para picar",
+    "Da bere": "Para beber",
+    "100% scottona · carne di qualità": "100 % scottona · carne de calidad",
+    "Il nostro cheeseburger": "Nuestra cheeseburger",
+    "Scottona, cheddar fuso, bacon croccante, cipolla caramellata, lattuga, pomodoro fresco, cetriolini, salsa burger.": "Scottona, cheddar fundido, beicon crujiente, cebolla caramelizada, lechuga, tomate fresco, pepinillos, salsa burger.",
+    "Scottona, melanzane grigliate, pesto di pomodori secchi, primo sale locale, rucola fresca.": "Scottona, berenjenas a la parrilla, pesto de tomates secos, primo sale local, rúcula fresca.",
+    "La nostra smash": "Nuestra smash",
+    "Hamburger smashato, cheddar fuso, bacon croccante, cipolla caramellata, lattuga fresca, maionese.": "Hamburguesa aplastada, cheddar fundido, beicon crujiente, cebolla caramelizada, lechuga fresca, mayonesa.",
+    "Scottona, gorgonzola cremoso, cipolla caramellata, rucola fresca, maionese.": "Scottona, gorgonzola cremoso, cebolla caramelizada, rúcula fresca, mayonesa.",
+    "Hamburger, formaggio spalmabile, rucola, ciliegino, zucchine grigliate e marinate.": "Hamburguesa, queso untable, rúcula, tomates cherry, calabacines a la parrilla marinados.",
+    "Contorno a scelta: patatine o panelle": "Guarnición a elegir: patatas fritas o panelle",
+    "Compreso con ogni hamburger": "Incluida con cada hamburguesa",
+    "Pane fresco · porzioni serie": "Pan fresco · porciones serias",
+    "Panelle, sale e limone.": "Panelle, sal y limón.",
+    "Salsiccia e cipolla caramellata.": "Salchicha y cebolla caramelizada.",
+    "Vegetariano": "Vegetariano",
+    "Pesto di pomodori secchi, melanzane grigliate, feta, rucola.": "Pesto de tomates secos, berenjenas a la parrilla, feta, rúcula.",
+    "Acciughe, pomodori, primo sale siciliano, olio evo, origano, pepe nero.": "Anchoas, tomates, primo sale siciliano, aceite de oliva virgen extra, orégano, pimienta negra.",
+    "Pollo alla piastra, cheddar, bacon, cipolla caramellata, lattuga, maionese.": "Pollo a la plancha, cheddar, beicon, cebolla caramelizada, lechuga, mayonesa.",
+    "Coscia di pollo panata alla palermitana, lattuga, maionese.": "Muslo de pollo empanado a la palermitana, lechuga, mayonesa.",
+    "Tofu marinato, feta greca, pomodoro, rucola, hummus di ceci e prezzemolo.": "Tofu marinado, feta griega, tomate, rúcula, hummus de garbanzos y perejil.",
+    "Birra alla spina": "Cerveza de barril",
+    "Vino": "Vino",
+    "Cocktail con arrangiato": "Cóctel con arrangiato",
+    "prezzi da confermare": "precios por confirmar",
+    "Il menu, finalmente in un posto solo": "El menú, por fin en un solo sitio",
+    "Oggi il menu dello Scaro": "Hoy el menú de Scaro",
+    "non si trova online in un unico posto": "no se encuentra en línea en un solo sitio",
+    ". Qui starebbe sempre aggiornato: si cambia una voce o un prezzo e lo vedono tutti,": ". Aquí estaría siempre actualizado: se cambia un plato o un precio y lo ve todo el mundo,",
+    "senza ristampare nulla": "sin reimprimir nada",
+    "Demo privata: menù e orari da confermare con il locale prima della pubblicazione.": "Demo privada: menú y horarios por confirmar con el local antes de publicar.",
+    "Eventi": "Eventos",
+    "Allo Scaro succedono un sacco di cose. Qui le trovi tutte, senza doverle inseguire: si parte da Scarofest IV.": "En Scaro pasan un montón de cosas. Aquí las encuentras todas, sin tener que perseguirlas: empezamos por Scarofest IV.",
+    "Prenota il tuo posto": "Reserva tu sitio",
+    "Ogni settimana": "Cada semana",
+    "L'appuntamento fisso, o quasi, delle serate allo Scaro.": "La cita fija, o casi, de las noches en Scaro.",
+    "Quasi ogni venerdì": "Casi cada viernes",
+    "Quasi ogni venerdì, dalle 22:00 circa. Conferma della serata su": "Casi cada viernes, desde las 22:00 aproximadamente. Confirma la noche en",
+    "Serate passate": "Noches pasadas",
+    "Così si presenterebbe il calendario: le serate già fatte restano visibili, con la loro data.": "Así se vería el calendario: las noches ya celebradas quedan visibles, con su fecha.",
+    "Dic 2026": "Dic. 2026",
+    "Già passata": "Ya pasó",
+    "Sabato 5 dicembre 2026 · pop rock & more.": "Sábado 5 de diciembre de 2026 · pop rock & more.",
+    "Sabato 21 novembre 2026.": "Sábado 21 de noviembre de 2026.",
+    "Le serate dello Scaro": "Las noches de Scaro",
+    "Le locandine vere delle ultime serate. Tocca una foto per aprire il post su Instagram.": "Los carteles de verdad de las últimas noches. Toca una foto para abrir la publicación en Instagram.",
+    "Locandina di Gianklò selector allo Scaro Cafe, 5 dicembre": "Cartel de Gianklò selector en Scaro Cafe, 5 de diciembre",
+    "5 dicembre 2026 · pop, rock & more": "5 de diciembre de 2026 · pop, rock & more",
+    "Locandina Such a boomer allo Scaro Cafe, 28 novembre": "Cartel Such a boomer en Scaro Cafe, 28 de noviembre",
+    "28 novembre 2026": "28 de noviembre de 2026",
+    "Locandina International Karaoke Night allo Scaro Cafe, 21 novembre": "Cartel International Karaoke Night en Scaro Cafe, 21 de noviembre",
+    "21 novembre 2026": "21 de noviembre de 2026",
+    "Locandina Una serata figa con Nana Scarto allo Scaro Cafe, 20 novembre": "Cartel Una serata figa con Nana Scarto en Scaro Cafe, 20 de noviembre",
+    "Nana Scarto dj set": "Nana Scarto DJ set",
+    "20 novembre 2026": "20 de noviembre de 2026",
+    "Locandina Halloween version allo Scaro Cafe, 31 ottobre": "Cartel Halloween version en Scaro Cafe, 31 de octubre",
+    "31 ottobre 2026": "31 de octubre de 2026",
+    "Locandina Aperitivo allo Scaro Cafe, 24 ottobre": "Cartel Aperitivo en Scaro Cafe, 24 de octubre",
+    "Aperitivo con Radio Beirut": "Aperitivo con Radio Beirut",
+    "24 ottobre 2026": "24 de octubre de 2026",
+    "Locandina Radio Beirut allo Scaro Cafe, 26 settembre": "Cartel Radio Beirut en Scaro Cafe, 26 de septiembre",
+    "26 settembre 2026": "26 de septiembre de 2026",
+    "Locandina Goodfellaz live in Scaro, 19 settembre": "Cartel Goodfellaz live en Scaro, 19 de septiembre",
+    "19 settembre 2026": "19 de septiembre de 2026",
+    "Locandine di esempio da @scaro.cafe: da confermare con il locale prima della pubblicazione.": "Carteles de ejemplo de @scaro.cafe: por confirmar con el local antes de publicar.",
+    "I formati dello Scaro": "Los formatos de Scaro",
+    "Le prossime serate sono in arrivo: intanto, ecco cosa succede di solito da queste parti.": "Las próximas noches están en camino: mientras tanto, esto es lo que suele pasar por aquí.",
+    "Musica": "Música",
+    "Concerti e selezioni musicali: la colonna sonora delle serate in piazza.": "Conciertos y selecciones musicales: la banda sonora de las noches en la plaza.",
+    "Cultura": "Cultura",
+    "Incontri, presentazioni e discussioni: lo Scaro è anche un luogo dove si parla della città.": "Encuentros, presentaciones y debates: Scaro también es un lugar donde se habla de la ciudad.",
+    "Serate in piazza": "Noches en la plaza",
+    "Feste, iniziative e appuntamenti di quartiere, con Piazza Ravanusella che si riempie.": "Fiestas, iniciativas y citas del barrio, con la Piazza Ravanusella que se llena.",
+    "Piazza Ravanusella piena di gente di sera, durante una serata allo Scaro Cafe": "La Piazza Ravanusella llena de gente por la noche, durante una noche en Scaro Cafe",
+    "Una serata in Piazza Ravanusella.": "Una noche en la Piazza Ravanusella.",
+    "Demo privata: eventi da confermare con il locale prima della pubblicazione.": "Demo privada: eventos por confirmar con el local antes de publicar.",
+    "Compila in dieci secondi: si apre WhatsApp con il messaggio già pronto, lo invii tu.": "Rellénalo en diez segundos: WhatsApp se abre con el mensaje ya listo, lo envías tú.",
+    "Il tuo nome": "Tu nombre",
+    "Es. Peppe": "Ej. Peppe",
+    "Persone": "Personas",
+    "Una persona in meno": "Una persona menos",
+    "Una persona in più": "Una persona más",
+    "Ora": "Hora",
+    "Giorno": "Día",
+    "Chiuso lunedì e martedì, tranne le serate di Scarofest IV: per quelle la prenotazione resta aperta.": "Cerrado lunes y martes, excepto las noches de Scarofest IV: para esas la reserva sigue abierta.",
+    "Note": "Notas",
+    "(facoltative)": "(opcionales)",
+    "Es. Tavolo vicino al palco, siamo in ritardo di dieci minuti…": "Ej. Mesa cerca del escenario, llegaremos diez minutos tarde…",
+    "Messaggio WhatsApp": "Mensaje de WhatsApp",
+    "Invia su WhatsApp": "Enviar por WhatsApp",
+    "Scrivi il nome e scegli il giorno per attivare il pulsante.": "Escribe tu nombre y elige el día para activar el botón.",
+    "Mappa": "Mapa",
+    "Chiama": "Llamar",
+    "ci vediamo in piazza": "nos vemos en la plaza",
+    "Demo privata preparata da Peppe. Foto da sostituire con quelle del locale prima della pubblicazione.": "Demo privada preparada por Peppe. Fotos por sustituir con las del local antes de publicar.",
+    "Domenica 20 dicembre 2026 · ore 21:30": "Domingo 20 de diciembre de 2026 · 21:30",
+    "dal vivo per la terza serata di Scarofest IV.": "en concierto en la tercera noche de Scarofest IV.",
+    "Si comincia venerdì 18 dicembre con": "Empezamos el viernes 18 de diciembre con",
+    ", poi sabato 19": ", y el sábado 19",
+    "IV edizione": "IV edición",
+    "Venti serate, dal 18 dicembre al 6 gennaio": "Veinte noches, del 18 de diciembre al 6 de enero",
+    "Live, libri, AperiBlablabla, sfilata, tombola e karaoke: tutto il programma di Scarofest IV, giorno per giorno. Tocca Prenota sulla serata che vuoi e trovi il messaggio già pronto.": "Conciertos, libros, AperiBlablabla, desfile, tombola y karaoke: todo el programa de Scarofest IV, día a día. Toca Reservar en la noche que quieras y el mensaje ya estará listo.",
+    "Programma dal post di @scaro.cafe. Dove l'orario non è indicato, è ancora da confermare con il locale.": "Programa de la publicación de @scaro.cafe. Cuando no se indica la hora, aún está por confirmar con el local.",
+    "orario da confermare": "hora por confirmar",
+    "18 — 20 dicembre": "18 — 20 de diciembre",
+    "21 — 23 dicembre": "21 — 23 de diciembre",
+    "26 — 28 dicembre": "26 — 28 de diciembre",
+    "29 — 31 dicembre": "29 — 31 de diciembre",
+    "2 — 4 gennaio": "2 — 4 de enero",
+    "ven 18": "vie. 18",
+    "dic": "dic.",
+    "Sfilata, Dj Park, Happy Barbie. Special Guest: Jesse the Maestro.": "Desfile, Dj Park, Happy Barbie. Invitado especial: Jesse the Maestro.",
+    "sab 19": "sáb. 19",
+    "dom 20": "dom. 20",
+    "lun 21": "lun. 21",
+    "Maura Gancitano e Andrea Colamedici incontrano il PattoxRestare": "Maura Gancitano y Andrea Colamedici se encuentran con el PattoxRestare",
+    "mar 22": "mar. 22",
+    "Racconti delle donne palestinesi prigioniere nelle carceri israeliane, con Amal Khayal e Gabriel Illescas": "Relatos de las mujeres palestinas prisioneras en las cárceles israelíes, con Amal Khayal y Gabriel Illescas",
+    "mer 23": "mié. 23",
+    "Podcast vincitore della 15a edizione del Premio Roberto Morrione": "Podcast ganador de la 15.ª edición del Premio Roberto Morrione",
+    "sab 26": "sáb. 26",
+    "dom 27": "dom. 27",
+    "Di e con Giacomo La Russa": "De y con Giacomo La Russa",
+    "lun 28": "lun. 28",
+    "mar 29": "mar. 29",
+    "Una città connessa": "Una ciudad conectada",
+    "mer 30": "mié. 30",
+    "Una città universitaria": "Una ciudad universitaria",
+    "gio 31": "jue. 31",
+    "sab 2": "sáb. 2",
+    "gen": "ene.",
+    "dom 3": "dom. 3",
+    "lun 4": "lun. 4",
+    "Una città Sportiva": "Una ciudad deportiva",
+    "Sezioni": "Secciones",
+    "Stasera": "Esta noche",
+    "Prenota": "Reservar",
+    "Chi è lo Scaro": "Quién es Scaro",
+    "In Piazza Ravanusella 1, lo Scaro è caffè, cucina, musica dal vivo, libri, karaoke e incontri: le tre anime del logo — Market, Cafe e Community — che si tengono insieme.": "En Piazza Ravanusella 1, Scaro es café, cocina, música en vivo, libros, karaoke y encuentros: las tres almas del logo — Market, Cafe y Community — que se sostienen juntas.",
+    "Da anni la comunità di Scaro propone una visione diversa di quotidianità e partecipazione: Agrigento come spazio di cittadinanza attiva, dove riflettere e discutere dei problemi può trasformare il territorio.": "Desde hace años la comunidad de Scaro propone una visión distinta de la vida cotidiana y la participación: Agrigento como espacio de ciudadanía activa, donde reflexionar y debatir los problemas puede transformar el territorio.",
+    "Nel 2025 ha promosso «Agrigento a Distanza», un'indagine sui fuorisede agrigentini: 200 giovani tra i 18 e i 40 anni, tra identità, diritto a restare e voglia di tornare.": "En 2025 impulsó «Agrigento a Distanza», una encuesta sobre los agrigentinos que viven fuera: 200 jóvenes de 18 a 40 años, entre identidad, derecho a quedarse y ganas de volver.",
+    "E a Scarofest IV il pomodoro si fa sugo: sugo di città, al gusto futuro, in venti serate di musica, libri e AperiBlablabla sulla città.": "Y en Scarofest IV el tomate se hace salsa: salsa de ciudad, con sabor a futuro, en veinte noches de música, libros y AperiBlablabla sobre la ciudad.",
+    "Scopri il progetto su scaro.it": "Descubre el proyecto en scaro.it",
+    "Menu": "Menú",
+  };
+  var DICTS = {en: EN, fr: FR, es: ES};
+  var BOOK = {
+    it: {locale:"it-IT", greet:"Ciao Scaro! Vorrei prenotare un tavolo.", name:"Nome: ", people:"Persone: ", when:"Quando: ", at:" alle ", notes:"Note: ", noTime:"(orario da confermare)",
+      hintClosed:"Lunedì e martedì lo Scaro è chiuso: scegli un giorno da mercoledì a domenica.",
+      hintReady:"Tocca il pulsante: si apre WhatsApp con il messaggio pronto da inviare.",
+      hintEmpty:"Scrivi il nome e scegli il giorno per attivare il pulsante."},
+    en: {locale:"en-GB", greet:"Hi Scaro! I'd like to book a table.", name:"Name: ", people:"People: ", when:"When: ", at:" at ", notes:"Notes: ", noTime:"(time to be confirmed)",
+      hintClosed:"Scaro is closed on Mondays and Tuesdays: choose a day from Wednesday to Sunday.",
+      hintReady:"Tap the button: WhatsApp opens with the message ready to send.",
+      hintEmpty:"Enter your name and choose a day to enable the button."},
+    fr: {locale:"fr-FR", greet:"Bonjour Scaro ! Je voudrais réserver une table.", name:"Nom : ", people:"Personnes : ", when:"Quand : ", at:" à ", notes:"Notes : ", noTime:"(horaire à confirmer)",
+      hintClosed:"Le Scaro est fermé le lundi et le mardi : choisis un jour du mercredi au dimanche.",
+      hintReady:"Touche le bouton : WhatsApp s'ouvre avec le message prêt à envoyer.",
+      hintEmpty:"Écris ton nom et choisis le jour pour activer le bouton."},
+    es: {locale:"es-ES", greet:"¡Hola Scaro! Quisiera reservar una mesa.", name:"Nombre: ", people:"Personas: ", when:"Cuándo: ", at:" a las ", notes:"Notas: ", noTime:"(hora por confirmar)",
+      hintClosed:"Scaro cierra lunes y martes: elige un día de miércoles a domingo.",
+      hintReady:"Toca el botón: WhatsApp se abre con el mensaje listo para enviar.",
+      hintEmpty:"Escribe tu nombre y elige el día para activar el botón."}
+  };
+  var META = {
+    it:"Scaro Cafe, Piazza Ravanusella 1, Agrigento. Scarofest IV dal 18 dicembre al 6 gennaio: menu, eventi e prenotazioni.",
+    en:"Scaro Cafe, Piazza Ravanusella 1, Agrigento. Scarofest IV from 18 December to 6 January: menu, events and bookings.",
+    fr:"Scaro Cafe, Piazza Ravanusella 1, Agrigente. Scarofest IV du 18 décembre au 6 janvier : menu, événements et réservations.",
+    es:"Scaro Cafe, Piazza Ravanusella 1, Agrigento. Scarofest IV del 18 de diciembre al 6 de enero: menú, eventos y reservas."
+  };
   var lang = "it";
   try {
     var savedLang = window.localStorage.getItem("scaro-lang");
-    if(savedLang === "it" || savedLang === "en") lang = savedLang;
+    if(savedLang === "it" || savedLang === "en" || savedLang === "fr" || savedLang === "es") lang = savedLang;
   } catch(e) {}
   var originalText = new Map(), originalAttr = new Map();
   var dynamicIds = {statusText:1, tonightTitle:1, eventTag:1, eventTag2:1, previewText:1, formHint:1};
@@ -832,7 +1488,8 @@ nav.tabs button[aria-selected="true"]{color:#2a1d02;background:var(--mustard)}
       var original = originalText.get(node);
       var key = original.trim();
       if(!key) continue;
-      var translated = lang === "en" ? EN[key] : key;
+      var dict = DICTS[lang];
+      var translated = dict ? dict[key] : key;
       if(translated === undefined) continue;
       node.nodeValue = original.replace(key, translated);
     }
@@ -844,7 +1501,8 @@ nav.tabs button[aria-selected="true"]{color:#2a1d02;background:var(--mustard)}
         if(!el.hasAttribute(attr)) return;
         if(!(attr in saved)) saved[attr] = el.getAttribute(attr);
         var original = saved[attr];
-        var translated = lang === "en" ? EN[original] : original;
+        var dict = DICTS[lang];
+        var translated = dict ? dict[original] : original;
         if(translated !== undefined) el.setAttribute(attr, translated);
       });
     });
@@ -854,17 +1512,17 @@ nav.tabs button[aria-selected="true"]{color:#2a1d02;background:var(--mustard)}
     document.documentElement.lang = lang;
     document.title = "Scaro Cafe — Agrigento";
     var meta = document.querySelector('meta[name="description"]');
-    if(meta) meta.setAttribute("content", lang === "en"
-      ? "Scaro Cafe, Piazza Ravanusella 1, Agrigento. Tonight, menu, events and bookings."
-      : "Scaro Cafe, Piazza Ravanusella 1, Agrigento. Stasera, menu, eventi e prenotazioni.");
+    if(meta) meta.setAttribute("content", META[lang]);
     document.querySelectorAll(".lang button").forEach(function(btn){
       btn.setAttribute("aria-pressed", btn.dataset.lang === lang ? "true" : "false");
     });
     if(save){
       try { window.localStorage.setItem("scaro-lang", lang); } catch(e) {}
     }
-    if(notesInput.value === "Serata Modestamente" && lang === "en") notesInput.value = "Modestamente night";
-    if(notesInput.value === "Modestamente night" && lang === "it") notesInput.value = "Serata Modestamente";
+    ["it","en","fr","es"].forEach(function(l){
+      if(notesInput.value.indexOf(BOOK[l].noTime) !== -1)
+        notesInput.value = notesInput.value.replace(BOOK[l].noTime, BOOK[lang].noTime);
+    });
     translateStatic();
     refreshStatus();
     refreshEventTag();
@@ -886,10 +1544,11 @@ nav.tabs button[aria-selected="true"]{color:#2a1d02;background:var(--mustard)}
   tabs.forEach(function(t){ t.addEventListener("click", function(){ show(t.dataset.tab); }); });
   document.querySelectorAll("[data-goto]").forEach(function(el){
     el.addEventListener("click", function(){
-      if(el.dataset.prefillEvent){
-        dayInput.value = "2026-12-20";
-        timeInput.value = "20:00";
-        notesInput.value = lang === "en" ? "Modestamente night" : "Serata Modestamente";
+      if(el.dataset.bookDate){
+        dayInput.value = el.dataset.bookDate;
+        if(el.dataset.bookTime) timeInput.value = el.dataset.bookTime;
+        notesInput.value = "Scarofest IV — " + el.dataset.bookTitle +
+          (el.dataset.bookTime ? "" : " " + BOOK[lang].noTime);
         updateBooking();
       }
       show(el.dataset.goto);
@@ -914,39 +1573,47 @@ nav.tabs button[aria-selected="true"]{color:#2a1d02;background:var(--mustard)}
     if(now.mins >= 17*60) open = now.day !== 1 && now.day !== 2;
     else if(now.mins < 2*60) open = now.day !== 2 && now.day !== 3;
     pill.className = "status " + (open ? "open" : "closed");
-    if(open){
-      txt.textContent = lang === "en" ? "Open · until 02:00" : "Aperto · fino alle 02:00";
-    } else if(now.day === 1 || now.day === 2){
-      txt.textContent = lang === "en" ? "Closed · Wed 17:00" : "Chiuso · mer 17:00";
-    } else {
-      txt.textContent = lang === "en" ? "Closed · tonight 17:00" : "Chiuso · stasera 17:00";
-    }
+    var STATUS = {
+      it:{open:"Aperto · fino alle 02:00", closedWed:"Chiuso · mer 17:00", closedTonight:"Chiuso · stasera 17:00"},
+      en:{open:"Open · until 02:00", closedWed:"Closed · Wed 17:00", closedTonight:"Closed · tonight 17:00"},
+      fr:{open:"Ouvert · jusqu'à 02h", closedWed:"Fermé · mer. 17h", closedTonight:"Fermé · ce soir 17h"},
+      es:{open:"Abierto · hasta las 02:00", closedWed:"Cerrado · mié. 17:00", closedTonight:"Cerrado · esta noche 17:00"}
+    };
+    if(open) txt.textContent = STATUS[lang].open;
+    else if(now.day === 1 || now.day === 2) txt.textContent = STATUS[lang].closedWed;
+    else txt.textContent = STATUS[lang].closedTonight;
     document.getElementById("fridayNote").hidden = now.day !== 5;
     document.querySelectorAll("#hoursList li").forEach(function(li){
       li.classList.toggle("today", parseInt(li.dataset.day,10) === now.day);
     });
+    var TITLES = {
+      it:["Stasera allo Scaro","Questa settimana allo Scaro"],
+      en:["Tonight at Scaro","This week at Scaro"],
+      fr:["Ce soir au Scaro","Cette semaine au Scaro"],
+      es:["Esta noche en Scaro","Esta semana en Scaro"]
+    };
     document.getElementById("tonightTitle").textContent =
-      (now.day === 2 || (now.day === 1 && now.mins >= 2*60))
-        ? (lang === "en" ? "This week at Scaro" : "Questa settimana allo Scaro")
-        : (lang === "en" ? "Tonight at Scaro" : "Stasera allo Scaro");
+      TITLES[lang][(now.day === 2 || (now.day === 1 && now.mins >= 2*60)) ? 1 : 0];
   }
   refreshStatus();
   setInterval(refreshStatus, 60000);
 
-  /* event countdown tag */
+  /* scarofest tag */
   function refreshEventTag(){
-    var eventDay = new Date(2026, 11, 20);
+    var start = new Date(2026, 11, 18), end = new Date(2027, 0, 6);
     var today = new Date(); today.setHours(0,0,0,0);
-    var diff = Math.round((eventDay - today) / 86400000);
-    var label = lang === "en"
-      ? (diff > 1 ? "In " + diff + " days"
-        : diff === 1 ? "Tomorrow night"
-        : diff === 0 ? "It's tonight"
-        : "Coming up")
-      : (diff > 1 ? "Tra " + diff + " giorni"
-        : diff === 1 ? "Domani sera"
-        : diff === 0 ? "È stasera"
-        : "In programma");
+    var diff = Math.round((start - today) / 86400000);
+    var TAGS = {
+      it:{inDays:"Scarofest IV · tra {n} giorni", tomorrow:"Scarofest IV · domani si comincia", now:"Scarofest IV · in corso"},
+      en:{inDays:"Scarofest IV · in {n} days", tomorrow:"Scarofest IV · starts tomorrow", now:"Scarofest IV · on now"},
+      fr:{inDays:"Scarofest IV · dans {n} jours", tomorrow:"Scarofest IV · ça commence demain", now:"Scarofest IV · en cours"},
+      es:{inDays:"Scarofest IV · en {n} días", tomorrow:"Scarofest IV · mañana empezamos", now:"Scarofest IV · en curso"}
+    };
+    var label;
+    if(diff > 1) label = TAGS[lang].inDays.replace("{n}", diff);
+    else if(diff === 1) label = TAGS[lang].tomorrow;
+    else if(today <= end) label = TAGS[lang].now;
+    else label = "Scarofest IV";
     ["eventTag","eventTag2"].forEach(function(id){
       var el = document.getElementById(id);
       if(el) el.textContent = label;
@@ -978,10 +1645,12 @@ nav.tabs button[aria-selected="true"]{color:#2a1d02;background:var(--mustard)}
     if(!iso) return null;
     var p = iso.split("-");
     var d = new Date(parseInt(p[0],10), parseInt(p[1],10)-1, parseInt(p[2],10));
-    return new Intl.DateTimeFormat(lang === "en" ? "en-GB" : "it-IT",{weekday:"long", day:"numeric", month:"long"}).format(d);
+    return new Intl.DateTimeFormat(BOOK[lang].locale,{weekday:"long", day:"numeric", month:"long"}).format(d);
   }
+  var FESTIVAL_DATES = ["2026-12-18", "2026-12-19", "2026-12-20", "2026-12-21", "2026-12-22", "2026-12-23", "2026-12-26", "2026-12-27", "2026-12-28", "2026-12-29", "2026-12-30", "2026-12-31", "2027-01-02", "2027-01-03", "2027-01-04"];
   function isClosedDay(iso){
     if(!iso) return false;
+    if(FESTIVAL_DATES.indexOf(iso) !== -1) return false;
     var p = iso.split("-");
     var dow = new Date(parseInt(p[0],10), parseInt(p[1],10)-1, parseInt(p[2],10)).getDay();
     return dow === 1 || dow === 2;
@@ -991,12 +1660,12 @@ nav.tabs button[aria-selected="true"]{color:#2a1d02;background:var(--mustard)}
     peopleOut.textContent = people;
     var name = nameInput.value.trim();
     var day = prettyDay(dayInput.value);
-    var en = lang === "en";
-    var lines = [en ? "Hi Scaro! I'd like to book a table." : "Ciao Scaro! Vorrei prenotare un tavolo."];
-    lines.push((en ? "Name: " : "Nome: ") + (name || "…"));
-    lines.push((en ? "People: " : "Persone: ") + people);
-    lines.push((en ? "When: " : "Quando: ") + (day ? day + (en ? " at " : " alle ") + timeInput.value : "…"));
-    if(notesInput.value.trim()) lines.push((en ? "Notes: " : "Note: ") + notesInput.value.trim());
+    var t = BOOK[lang];
+    var lines = [t.greet];
+    lines.push(t.name + (name || "…"));
+    lines.push(t.people + people);
+    lines.push(t.when + (day ? day + t.at + timeInput.value : "…"));
+    if(notesInput.value.trim()) lines.push(t.notes + notesInput.value.trim());
     preview.textContent = lines.join("\n");
     var closedDay = isClosedDay(dayInput.value);
     var ready = name.length > 0 && !!day && !closedDay;
@@ -1004,14 +1673,7 @@ nav.tabs button[aria-selected="true"]{color:#2a1d02;background:var(--mustard)}
     waBtn.href = ready
       ? "https://wa.me/393497807189?text=" + encodeURIComponent(lines.join("\n"))
       : "#";
-    hint.textContent = closedDay
-      ? (en ? "Scaro is closed on Mondays and Tuesdays: choose a day from Wednesday to Sunday."
-            : "Lunedì e martedì lo Scaro è chiuso: scegli un giorno da mercoledì a domenica.")
-      : ready
-        ? (en ? "Tap the button: WhatsApp opens with the message ready to send."
-              : "Tocca il pulsante: si apre WhatsApp con il messaggio pronto da inviare.")
-        : (en ? "Enter your name and choose a day to enable the button."
-              : "Scrivi il nome e scegli il giorno per attivare il pulsante.");
+    hint.textContent = closedDay ? t.hintClosed : ready ? t.hintReady : t.hintEmpty;
   }
   document.getElementById("minus").addEventListener("click", function(){ people = Math.max(1, people-1); updateBooking(); });
   document.getElementById("plus").addEventListener("click", function(){ people = Math.min(30, people+1); updateBooking(); });
