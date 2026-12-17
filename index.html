@@ -170,6 +170,13 @@ p.lede{color:var(--muted);margin:0 0 16px;line-height:1.55;font-size:.96rem}
 .event-card ul{margin:0;padding:0;list-style:none;display:grid;gap:9px;color:#e9dfc8;font-size:.94rem;line-height:1.45}
 .event-card li{display:flex;gap:10px}
 .event-card li svg{width:18px;height:18px;flex:none;color:var(--mustard);margin-top:2px}
+.event-card.secondary{margin-top:12px;background:var(--paper);color:var(--ink)}
+.event-card.secondary h3{color:var(--navy);font-size:1.32rem}
+.event-card.secondary .event-when{color:var(--red)}
+.event-card.secondary ul{color:var(--muted)}
+.event-card.secondary li svg{color:var(--red)}
+.event-card.secondary .btn{border-color:var(--navy);color:var(--navy)}
+.event-card.secondary .btn.primary{background:var(--red);border-color:var(--red);color:#fff8ea}
 .event-cta{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
 .btn{
   min-height:50px;padding:12px 20px;border-radius:999px;border:1.5px solid var(--navy);
@@ -435,33 +442,8 @@ nav.tabs button{font-size:.66rem;white-space:nowrap;padding:6px 1px}
     </div>
 
     <h2 class="section" id="tonightTitle">Stasera allo Scaro</h2>
-    <p class="lede">È tempo di Scarofest IV: venti serate dal 18 dicembre al 6 gennaio, tra live, libri e karaoke.</p>
-
-    <article class="event-card">
-      <div class="body">
-        <span class="tag" id="eventTag">Scarofest IV</span>
-        <h3>Andrea Spirio Live</h3>
-        <p class="event-when">Domenica 20 dicembre 2026 · ore 21:30</p>
-        <ul>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-            <span><b>Andrea Spirio</b> dal vivo per la terza serata di Scarofest IV.</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-            <span>Scaro Cafe, <b>Piazza Ravanusella</b>, Agrigento.</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M12 11v5"/></svg>
-            <span>Si comincia venerdì 18 dicembre con <b>Sohlu Collection</b>, poi sabato 19 <b>Kiro live set</b>.</span>
-          </li>
-        </ul>
-        <div class="event-cta">
-          <button class="btn primary" data-goto="prenota" data-book-date="2026-12-20" data-book-time="21:30" data-book-title="Andrea Spirio Live">Prenota per domenica</button>
-          <button class="btn" data-goto="eventi">Tutto il programma</button>
-        </div>
-      </div>
-    </article>
+    <p class="lede dynamic-event" id="tonightLede"></p>
+    <div id="featuredEvents" class="dynamic-event"></div>
 
     <div class="friday-note" id="fridayNote" hidden>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg>
@@ -994,9 +976,7 @@ nav.tabs button{font-size:.66rem;white-space:nowrap;padding:6px 1px}
     "Prenota un tavolo": "Book a table",
     "Arrivare": "Directions",
     "Stasera allo Scaro": "Tonight at Scaro",
-    "È tempo di Scarofest IV: venti serate dal 18 dicembre al 6 gennaio, tra live, libri e karaoke.": "It's Scarofest IV time: twenty nights from 18 December to 6 January, with live music, books and karaoke.",
     "In programma": "Coming up",
-    "Prenota per domenica": "Book for Sunday",
     "Tutto il programma": "Full programme",
     "È venerdì:": "It's Friday:",
     "stasera di solito c'è l'": "tonight usually means",
@@ -1101,10 +1081,6 @@ nav.tabs button{font-size:.66rem;white-space:nowrap;padding:6px 1px}
     "Mappa": "Map",
     "Chiama": "Call",
     "ci vediamo in piazza": "see you in the piazza",
-    "Domenica 20 dicembre 2026 · ore 21:30": "Sunday 20 December 2026 · 21:30",
-    "dal vivo per la terza serata di Scarofest IV.": "live for the third night of Scarofest IV.",
-    "Si comincia venerdì 18 dicembre con": "It all starts on Friday 18 December with",
-    ", poi sabato 19": ", then Saturday 19",
     "IV edizione": "4th edition",
     "Venti serate, dal 18 dicembre al 6 gennaio": "Twenty nights, from 18 December to 6 January",
     "Live, libri, AperiBlablabla, sfilata, tombola e karaoke: tutto il programma di Scarofest IV, giorno per giorno. Tocca Prenota sulla serata che vuoi e trovi il messaggio già pronto.": "Live music, books, AperiBlablabla, a fashion show, tombola and karaoke: the full Scarofest IV programme, day by day. Tap Book on the night you want and the message is ready to send.",
@@ -1172,9 +1148,7 @@ nav.tabs button{font-size:.66rem;white-space:nowrap;padding:6px 1px}
     "Prenota un tavolo": "Réserver une table",
     "Arrivare": "Itinéraire",
     "Stasera allo Scaro": "Ce soir au Scaro",
-    "È tempo di Scarofest IV: venti serate dal 18 dicembre al 6 gennaio, tra live, libri e karaoke.": "C'est l'heure de Scarofest IV : vingt soirées du 18 décembre au 6 janvier, entre concerts, livres et karaoké.",
     "In programma": "Au programme",
-    "Prenota per domenica": "Réserver pour dimanche",
     "Tutto il programma": "Tout le programme",
     "È venerdì:": "C'est vendredi :",
     "stasera di solito c'è l'": "ce soir, c'est d'habitude l'",
@@ -1279,10 +1253,6 @@ nav.tabs button{font-size:.66rem;white-space:nowrap;padding:6px 1px}
     "Mappa": "Carte",
     "Chiama": "Appeler",
     "ci vediamo in piazza": "on se voit sur la place",
-    "Domenica 20 dicembre 2026 · ore 21:30": "Dimanche 20 décembre 2026 · 21h30",
-    "dal vivo per la terza serata di Scarofest IV.": "en concert pour la troisième soirée de Scarofest IV.",
-    "Si comincia venerdì 18 dicembre con": "On commence le vendredi 18 décembre avec",
-    ", poi sabato 19": ", puis samedi 19",
     "IV edizione": "IVe édition",
     "Venti serate, dal 18 dicembre al 6 gennaio": "Vingt soirées, du 18 décembre au 6 janvier",
     "Live, libri, AperiBlablabla, sfilata, tombola e karaoke: tutto il programma di Scarofest IV, giorno per giorno. Tocca Prenota sulla serata che vuoi e trovi il messaggio già pronto.": "Concerts, livres, AperiBlablabla, défilé, tombola et karaoké : tout le programme de Scarofest IV, jour par jour. Touche Réserver sur la soirée que tu veux et le message est déjà prêt.",
@@ -1351,9 +1321,7 @@ nav.tabs button{font-size:.66rem;white-space:nowrap;padding:6px 1px}
     "Prenota un tavolo": "Reservar una mesa",
     "Arrivare": "Cómo llegar",
     "Stasera allo Scaro": "Esta noche en Scaro",
-    "È tempo di Scarofest IV: venti serate dal 18 dicembre al 6 gennaio, tra live, libri e karaoke.": "Es tiempo de Scarofest IV: veinte noches del 18 de diciembre al 6 de enero, entre conciertos, libros y karaoke.",
     "In programma": "En programa",
-    "Prenota per domenica": "Reservar para el domingo",
     "Tutto il programma": "Todo el programa",
     "È venerdì:": "Es viernes:",
     "stasera di solito c'è l'": "esta noche suele haber",
@@ -1458,10 +1426,6 @@ nav.tabs button{font-size:.66rem;white-space:nowrap;padding:6px 1px}
     "Mappa": "Mapa",
     "Chiama": "Llamar",
     "ci vediamo in piazza": "nos vemos en la plaza",
-    "Domenica 20 dicembre 2026 · ore 21:30": "Domingo 20 de diciembre de 2026 · 21:30",
-    "dal vivo per la terza serata di Scarofest IV.": "en concierto en la tercera noche de Scarofest IV.",
-    "Si comincia venerdì 18 dicembre con": "Empezamos el viernes 18 de diciembre con",
-    ", poi sabato 19": ", y el sábado 19",
     "IV edizione": "IV edición",
     "Venti serate, dal 18 dicembre al 6 gennaio": "Veinte noches, del 18 de diciembre al 6 de enero",
     "Live, libri, AperiBlablabla, sfilata, tombola e karaoke: tutto il programma di Scarofest IV, giorno per giorno. Tocca Prenota sulla serata che vuoi e trovi il messaggio già pronto.": "Conciertos, libros, AperiBlablabla, desfile, tombola y karaoke: todo el programa de Scarofest IV, día a día. Toca Reservar en la noche que quieras y el mensaje ya estará listo.",
@@ -1550,13 +1514,13 @@ nav.tabs button{font-size:.66rem;white-space:nowrap;padding:6px 1px}
     if(savedLang === "it" || savedLang === "en" || savedLang === "fr" || savedLang === "es") lang = savedLang;
   } catch(e) {}
   var originalText = new Map(), originalAttr = new Map();
-  var dynamicIds = {statusText:1, tonightTitle:1, eventTag:1, eventTag2:1, previewText:1, formHint:1};
+  var dynamicIds = {statusText:1, tonightTitle:1, previewText:1, formHint:1};
   function translateStatic(){
     var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     var node;
     while((node = walker.nextNode())){
       var parent = node.parentElement;
-      if(!parent || parent.closest("script, style, .lang")) continue;
+      if(!parent || parent.closest("script, style, .lang, .dynamic-event")) continue;
       if(parent.id && dynamicIds[parent.id]) continue;
       if(!originalText.has(node)) originalText.set(node, node.nodeValue);
       var original = originalText.get(node);
@@ -1599,7 +1563,7 @@ nav.tabs button{font-size:.66rem;white-space:nowrap;padding:6px 1px}
     });
     translateStatic();
     refreshStatus();
-    refreshEventTag();
+    renderFeatured();
     updateBooking();
   }
   document.querySelectorAll(".lang button").forEach(function(btn){
@@ -1660,40 +1624,200 @@ nav.tabs button{font-size:.66rem;white-space:nowrap;padding:6px 1px}
     document.querySelectorAll("#hoursList li").forEach(function(li){
       li.classList.toggle("today", parseInt(li.dataset.day,10) === now.day);
     });
-    var TITLES = {
-      it:["Stasera allo Scaro","Questa settimana allo Scaro"],
-      en:["Tonight at Scaro","This week at Scaro"],
-      fr:["Ce soir au Scaro","Cette semaine au Scaro"],
-      es:["Esta noche en Scaro","Esta semana en Scaro"]
-    };
-    document.getElementById("tonightTitle").textContent =
-      TITLES[lang][(now.day === 2 || (now.day === 1 && now.mins >= 2*60)) ? 1 : 0];
   }
   refreshStatus();
-  setInterval(refreshStatus, 60000);
+  setInterval(function(){ refreshStatus(); renderFeatured(); }, 60000);
 
-  /* scarofest tag */
-  function refreshEventTag(){
-    var start = new Date(2026, 11, 18), end = new Date(2027, 0, 6);
-    var today = new Date(); today.setHours(0,0,0,0);
-    var diff = Math.round((start - today) / 86400000);
-    var TAGS = {
-      it:{inDays:"Scarofest IV · tra {n} giorni", tomorrow:"Scarofest IV · domani si comincia", now:"Scarofest IV · in corso"},
-      en:{inDays:"Scarofest IV · in {n} days", tomorrow:"Scarofest IV · starts tomorrow", now:"Scarofest IV · on now"},
-      fr:{inDays:"Scarofest IV · dans {n} jours", tomorrow:"Scarofest IV · ça commence demain", now:"Scarofest IV · en cours"},
-      es:{inDays:"Scarofest IV · en {n} días", tomorrow:"Scarofest IV · mañana empezamos", now:"Scarofest IV · en curso"}
+  /* featured event: always the next Scarofest IV night, read from the
+     programme below so the two never drift apart. The evening runs to
+     02:00, so before then it is still yesterday's night. */
+  function isoToUTC(iso){
+    var p = iso.split("-");
+    return Date.UTC(parseInt(p[0],10), parseInt(p[1],10)-1, parseInt(p[2],10));
+  }
+  function addDaysISO(iso, n){
+    return new Date(isoToUTC(iso) + n * 86400000).toISOString().slice(0,10);
+  }
+  function effectiveISO(year, month, day, mins){
+    var iso = year + "-" + String(month).padStart(2,"0") + "-" + String(day).padStart(2,"0");
+    return mins < 2*60 ? addDaysISO(iso, -1) : iso;
+  }
+  function pickFeatured(events, eff){
+    var future = events.filter(function(ev){ return ev.date >= eff; });
+    if(!future.length) return null;
+    var date = future[0].date;
+    return {
+      date: date,
+      diff: Math.round((isoToUTC(date) - isoToUTC(eff)) / 86400000),
+      events: future.filter(function(ev){ return ev.date === date; })
     };
-    var label;
-    if(diff > 1) label = TAGS[lang].inDays.replace("{n}", diff);
-    else if(diff === 1) label = TAGS[lang].tomorrow;
-    else if(today <= end) label = TAGS[lang].now;
-    else label = "Scarofest IV";
-    ["eventTag","eventTag2"].forEach(function(id){
-      var el = document.getElementById(id);
-      if(el) el.textContent = label;
+  }
+  function relationFor(pickDate, eff, cal){
+    if(pickDate === eff) return "tonight";
+    var diff = Math.round((isoToUTC(pickDate) - isoToUTC(cal)) / 86400000);
+    return diff <= 0 ? "tonight" : diff === 1 ? "tomorrow" : "next";
+  }
+  function romeToday(){
+    var parts = new Intl.DateTimeFormat("en-GB",{
+      timeZone:"Europe/Rome", year:"numeric", month:"2-digit", day:"2-digit",
+      hour:"2-digit", minute:"2-digit", hourCycle:"h23"
+    }).formatToParts(new Date());
+    var map = {};
+    parts.forEach(function(part){ map[part.type] = part.value; });
+    var mins = (parseInt(map.hour,10) % 24) * 60 + parseInt(map.minute,10);
+    return {
+      cal: map.year + "-" + map.month + "-" + map.day,
+      eff: effectiveISO(map.year, map.month, map.day, mins)
+    };
+  }
+  var FEATURED = {
+    it:{tonightTitle:"Stasera allo Scaro", tomorrowTitle:"Domani allo Scaro", nextTitle:"Prossimo appuntamento allo Scaro",
+      tonight:"Stasera", tomorrow:"Domani", next:"Prossimo appuntamento",
+      lede:"È tempo di Scarofest IV: venti serate dal 18 dicembre al 6 gennaio, tra live, libri e karaoke.",
+      book:"Prenota", programme:"Tutto il programma", evening:"in serata", atTime:"ore ",
+      fallbackTitle:"Prossimi appuntamenti allo Scaro",
+      fallbackLede:"Scarofest IV è finito: le prossime serate le annunciamo su Instagram.",
+      fallbackTag:"Ogni settimana", fallbackWhen:"Quasi ogni venerdì · dalle 22:00 circa",
+      fallbackSub:"L'International Karaoke torna quasi ogni venerdì: conferma della serata su @scaro.cafe.",
+      bookTable:"Prenota un tavolo"},
+    en:{tonightTitle:"Tonight at Scaro", tomorrowTitle:"Tomorrow at Scaro", nextTitle:"Next up at Scaro",
+      tonight:"Tonight", tomorrow:"Tomorrow", next:"Next up",
+      lede:"It's Scarofest IV time: twenty nights from 18 December to 6 January, with live music, books and karaoke.",
+      book:"Book", programme:"Full programme", evening:"in the evening", atTime:"",
+      fallbackTitle:"Coming up at Scaro",
+      fallbackLede:"Scarofest IV is over: we announce the next nights on Instagram.",
+      fallbackTag:"Every week", fallbackWhen:"Almost every Friday · from around 22:00",
+      fallbackSub:"International Karaoke is back almost every Friday: check the night is on at @scaro.cafe.",
+      bookTable:"Book a table"},
+    fr:{tonightTitle:"Ce soir au Scaro", tomorrowTitle:"Demain au Scaro", nextTitle:"Prochain rendez-vous au Scaro",
+      tonight:"Ce soir", tomorrow:"Demain", next:"Prochain rendez-vous",
+      lede:"C'est l'heure de Scarofest IV : vingt soirées du 18 décembre au 6 janvier, entre concerts, livres et karaoké.",
+      book:"Réserver", programme:"Tout le programme", evening:"en soirée", atTime:"",
+      fallbackTitle:"Prochaines soirées au Scaro",
+      fallbackLede:"Scarofest IV est terminé : les prochaines soirées sont annoncées sur Instagram.",
+      fallbackTag:"Chaque semaine", fallbackWhen:"Presque chaque vendredi · à partir de 22h environ",
+      fallbackSub:"L'International Karaoke revient presque chaque vendredi : confirme la soirée sur @scaro.cafe.",
+      bookTable:"Réserver une table"},
+    es:{tonightTitle:"Esta noche en Scaro", tomorrowTitle:"Mañana en Scaro", nextTitle:"Próxima cita en Scaro",
+      tonight:"Esta noche", tomorrow:"Mañana", next:"Próxima cita",
+      lede:"Es tiempo de Scarofest IV: veinte noches del 18 de diciembre al 6 de enero, entre conciertos, libros y karaoke.",
+      book:"Reservar", programme:"Todo el programa", evening:"por la noche", atTime:"",
+      fallbackTitle:"Próximas noches en Scaro",
+      fallbackLede:"Scarofest IV ha terminado: las próximas noches las anunciamos en Instagram.",
+      fallbackTag:"Cada semana", fallbackWhen:"Casi cada viernes · desde las 22:00 aproximadamente",
+      fallbackSub:"El International Karaoke vuelve casi cada viernes: confirma la noche en @scaro.cafe.",
+      bookTable:"Reservar una mesa"}
+  };
+  var featuredSignature = "";
+  function makeEl(tag, cls, text){
+    var el = document.createElement(tag);
+    if(cls) el.className = cls;
+    if(text) el.textContent = text;
+    return el;
+  }
+  function featuredCard(opts){
+    var card = makeEl("article", "event-card" + (opts.secondary ? " secondary" : ""));
+    var body = makeEl("div", "body");
+    body.appendChild(makeEl("span", "tag", opts.tag));
+    body.appendChild(makeEl("h3", "", opts.title));
+    body.appendChild(makeEl("p", "event-when", opts.when));
+    var list = makeEl("ul");
+    opts.lines.forEach(function(line){
+      var li = makeEl("li");
+      li.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M12 11v5"/></svg>';
+      li.appendChild(makeEl("span", "", line));
+      list.appendChild(li);
+    });
+    body.appendChild(list);
+    var cta = makeEl("div", "event-cta");
+    opts.actions.forEach(function(action){
+      var btn;
+      if(action.href){
+        btn = makeEl("a", "btn" + (action.primary ? " primary" : ""), action.label);
+        btn.href = action.href; btn.target = "_blank"; btn.rel = "noopener";
+      } else {
+        btn = makeEl("button", "btn" + (action.primary ? " primary" : ""), action.label);
+        btn.type = "button";
+        btn.addEventListener("click", function(){
+          if(action.book){
+            dayInput.value = action.book.date;
+            if(action.book.time) timeInput.value = action.book.time;
+            notesInput.value = "Scarofest IV — " + action.book.title +
+              (action.book.time ? "" : " " + BOOK[lang].noTime);
+            updateBooking();
+          }
+          show(action.goto);
+        });
+      }
+      cta.appendChild(btn);
+    });
+    body.appendChild(cta);
+    card.appendChild(body);
+    return card;
+  }
+  function renderFeatured(){
+    var events = [];
+    document.querySelectorAll(".fest-book").forEach(function(btn){
+      var row = btn.closest(".fest-row");
+      var sub = row ? row.querySelector(".fest-sub") : null;
+      events.push({
+        date: btn.dataset.bookDate,
+        time: btn.dataset.bookTime || "",
+        title: btn.dataset.bookTitle,
+        sub: sub ? sub.textContent.trim() : ""
+      });
+    });
+    var today = romeToday();
+    var pick = pickFeatured(events, today.eff);
+    var signature = lang + "|" + today.eff + "|" + today.cal + "|" + (pick ? pick.date + ":" + pick.events.length : "fallback");
+    if(!pick) document.getElementById("fridayNote").hidden = true;
+    if(signature === featuredSignature) return;
+    featuredSignature = signature;
+    var t = FEATURED[lang];
+    var box = document.getElementById("featuredEvents");
+    box.textContent = "";
+    if(!pick){
+      document.getElementById("tonightTitle").textContent = t.fallbackTitle;
+      document.getElementById("tonightLede").textContent = t.fallbackLede;
+      document.getElementById("fridayNote").hidden = true;
+      box.appendChild(featuredCard({
+        tag: t.fallbackTag,
+        title: "International Karaoke",
+        when: t.fallbackWhen,
+        lines: [t.fallbackSub, "Scaro Cafe, Piazza Ravanusella, Agrigento."],
+        actions: [
+          {label: t.bookTable, primary: true, goto: "prenota"},
+          {label: "@scaro.cafe", href: "https://www.instagram.com/scaro.cafe/"}
+        ]
+      }));
+      return;
+    }
+    var relation = relationFor(pick.date, today.eff, today.cal);
+    document.getElementById("tonightTitle").textContent = t[relation + "Title"];
+    document.getElementById("tonightLede").textContent = t.lede;
+    var when = new Intl.DateTimeFormat(BOOK[lang].locale, {
+      weekday:"long", day:"numeric", month:"long", year:"numeric", timeZone:"UTC"
+    }).format(new Date(isoToUTC(pick.date)));
+    when = when.charAt(0).toUpperCase() + when.slice(1);
+    pick.events.forEach(function(ev, i){
+      var timeLabel = ev.time
+        ? t.atTime + (lang === "fr" ? ev.time.replace(":", "h") : ev.time)
+        : t.evening;
+      var lines = [];
+      if(ev.sub) lines.push(ev.sub);
+      lines.push("Scaro Cafe, Piazza Ravanusella, Agrigento.");
+      var actions = [{label: t.book, primary: true, goto: "prenota", book: ev}];
+      if(i === 0) actions.push({label: t.programme, goto: "eventi"});
+      box.appendChild(featuredCard({
+        secondary: i > 0,
+        tag: "Scarofest IV · " + t[relation],
+        title: ev.title,
+        when: when + " · " + timeLabel,
+        lines: lines,
+        actions: actions
+      }));
     });
   }
-  refreshEventTag();
 
   /* menu filter */
   var chips = document.querySelectorAll(".chip");
