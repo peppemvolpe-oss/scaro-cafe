@@ -441,6 +441,41 @@ nav.tabs button svg{width:22px;height:22px}
 nav.tabs button[aria-selected="true"]{color:#2a1d02;background:var(--mustard)}
 nav.tabs button{font-size:.66rem;white-space:nowrap;padding:6px 1px}
 @media(min-width:900px){nav.tabs{display:none}}
+
+/* easter egg */
+.egg-toast{
+  position:fixed;left:50%;z-index:40;width:min(92vw,440px);
+  bottom:calc(var(--nav-h) + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)) + 16px);
+  transform:translateX(-50%);
+  display:flex;align-items:center;gap:13px;
+  background:var(--paper);color:var(--ink);
+  border:2px solid var(--navy);border-radius:20px;
+  box-shadow:0 4px 0 var(--mustard),0 18px 38px rgba(16,20,48,.28);
+  padding:15px 14px 15px 17px;
+  animation:egg-in .45s cubic-bezier(.2,1.4,.4,1) both;
+}
+.egg-toast[hidden]{display:none}
+.egg-toast .egg-fox{font-size:2rem;line-height:1;flex:none}
+.egg-toast p{margin:0;flex:1;line-height:1.4}
+.egg-toast strong{display:block;font-family:"Caveat",cursive;font-size:1.55rem;line-height:1.1;color:var(--red)}
+.egg-toast span.msg{display:block;margin-top:2px;font-size:.9rem;color:var(--muted)}
+.egg-close{
+  flex:none;width:36px;height:36px;border-radius:50%;
+  border:1.5px solid var(--line);background:transparent;
+  color:var(--navy);font-size:1.15rem;font-weight:800;line-height:1;
+}
+.egg-close:active{transform:scale(.94)}
+@keyframes egg-in{from{opacity:0;transform:translateX(-50%) translateY(18px) scale(.96)}to{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
+.egg-fox-link{
+  display:inline-block;margin-left:6px;padding:7px 5px;font-size:1.3rem;line-height:1;
+  text-decoration:none;vertical-align:-3px;
+  animation:egg-pop .65s cubic-bezier(.2,1.6,.4,1) both;
+}
+.egg-fox-link[hidden]{display:none}
+.egg-fox-link:hover{transform:rotate(-8deg) scale(1.15)}
+@keyframes egg-pop{0%{opacity:0;transform:scale(0) rotate(-30deg)}70%{opacity:1;transform:scale(1.35) rotate(8deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@media(min-width:900px){.egg-toast{bottom:26px}}
+@media(prefers-reduced-motion:reduce){.egg-toast,.egg-fox-link{animation:none}}
 </style>
 <script>(function(){var exp=new Date("2026-12-18T15:24:00+01:00").getTime();function check(){if(Date.now()>=exp){document.documentElement.innerHTML='<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Scaro Cafe</title></head><body style="font-family:system-ui,sans-serif;background:#10243e;color:#fff7e8;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center;padding:24px"><main><h1>Anteprima scaduta</h1><p>Questo link dimostrativo non è più attivo.</p></main></body>';}}document.addEventListener("DOMContentLoaded",check);setInterval(check,30000);})();</script></head>
 <body>
@@ -1127,8 +1162,14 @@ nav.tabs button{font-size:.66rem;white-space:nowrap;padding:6px 1px}
         </ul>
       </div>
     </div>
-    <p class="legal">© 2026 Scaro Cafe · Piazza Ravanusella 1, Agrigento</p>
+    <p class="legal">© 2026 Scaro Cafe · Piazza Ravanusella 1, Agrigento<a class="egg-fox-link" id="eggFox" href="https://peppemvolpe-oss.github.io/I-miei-progetti/" target="_blank" rel="noopener" hidden aria-label="Apri Fox'n Games (nuova scheda)" title="Apri Fox'n Games (nuova scheda)">🦊</a></p>
   </footer>
+</div>
+
+<div class="egg-toast" id="eggToast" role="status" aria-live="polite" hidden>
+  <span class="egg-fox" aria-hidden="true">🦊</span>
+  <p><strong id="eggTitle">Hai sbloccato l'easter egg!</strong><span class="msg" id="eggText">Una volpe è spuntata nel footer: cliccala, ha qualcosa da mostrarti.</span></p>
+  <button class="egg-close" id="eggClose" type="button" aria-label="Chiudi">×</button>
 </div>
 
 <nav class="tabs" aria-label="Sezioni">
@@ -1942,6 +1983,47 @@ nav.tabs button{font-size:.66rem;white-space:nowrap;padding:6px 1px}
       });
     });
   }
+  /* easter egg: dieci clic ravvicinati sul logo */
+  var EGG = {
+    it:{title:"Hai sbloccato l'easter egg!", text:"Una volpe è spuntata nel footer: cliccala, ha qualcosa da mostrarti.", fox:"Apri Fox'n Games (nuova scheda)", close:"Chiudi"},
+    en:{title:"You unlocked the easter egg!", text:"A fox has popped up in the footer: tap it, it has something to show you.", fox:"Open Fox'n Games (new tab)", close:"Close"},
+    fr:{title:"Tu as débloqué l'easter egg !", text:"Un renard est apparu dans le pied de page : clique dessus, il a quelque chose à te montrer.", fox:"Ouvrir Fox'n Games (nouvel onglet)", close:"Fermer"},
+    es:{title:"¡Has desbloqueado el easter egg!", text:"Un zorro ha aparecido en el pie de página: tócalo, tiene algo que enseñarte.", fox:"Abrir Fox'n Games (pestaña nueva)", close:"Cerrar"}
+  };
+  var eggToast = document.getElementById("eggToast"),
+      eggTitle = document.getElementById("eggTitle"),
+      eggText = document.getElementById("eggText"),
+      eggClose = document.getElementById("eggClose"),
+      eggFox = document.getElementById("eggFox"),
+      eggTimer = null;
+  function updateEggLang(){
+    var t = EGG[lang] || EGG.it;
+    eggTitle.textContent = t.title;
+    eggText.textContent = t.text;
+    eggClose.setAttribute("aria-label", t.close);
+    eggFox.setAttribute("aria-label", t.fox);
+    eggFox.setAttribute("title", t.fox);
+  }
+  function hideEggToast(){
+    eggToast.hidden = true;
+    if(eggTimer){ clearTimeout(eggTimer); eggTimer = null; }
+  }
+  eggClose.addEventListener("click", hideEggToast);
+  var eggClicks = 0, eggLastClick = 0, eggUnlocked = false;
+  document.querySelector(".brand").addEventListener("click", function(){
+    if(eggUnlocked) return;
+    var now = Date.now();
+    if(now - eggLastClick > 3000) eggClicks = 0;
+    eggLastClick = now;
+    eggClicks++;
+    if(eggClicks >= 10){
+      eggUnlocked = true;
+      updateEggLang();
+      eggFox.hidden = false;
+      eggToast.hidden = false;
+      eggTimer = setTimeout(hideEggToast, 8000);
+    }
+  });
   function setLang(next, save){
     lang = next;
     document.documentElement.lang = lang;
@@ -1959,6 +2041,7 @@ nav.tabs button{font-size:.66rem;white-space:nowrap;padding:6px 1px}
         notesInput.value = notesInput.value.replace(BOOK[l].noTime, BOOK[lang].noTime);
     });
     translateStatic();
+    updateEggLang();
     refreshStatus();
     renderFeatured();
     updateBooking();
