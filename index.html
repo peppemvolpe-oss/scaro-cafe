@@ -135,7 +135,11 @@ footer.site .legal{margin-top:26px;padding-top:16px;border-top:1px solid rgba(24
 .screen{display:none;animation:in .32s ease both}
 .screen.active{display:block}
 @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.screen{animation:none}html{scroll-behavior:auto}}
+.screen.swipe-from-right{animation:swipeFromRight .28s ease both}
+.screen.swipe-from-left{animation:swipeFromLeft .28s ease both}
+@keyframes swipeFromRight{from{opacity:.35;transform:translateX(46px)}to{opacity:1;transform:none}}
+@keyframes swipeFromLeft{from{opacity:.35;transform:translateX(-46px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.screen,.screen.swipe-from-right,.screen.swipe-from-left{animation:none}html{scroll-behavior:auto}}
 
 .hero{position:relative;border-radius:26px;overflow:hidden;margin-top:6px;border:2px solid var(--navy)}
 .hero img{width:100%;height:350px;object-fit:cover;object-position:center 30%;display:block}
@@ -211,6 +215,22 @@ p.lede{color:var(--muted);margin:0 0 16px;line-height:1.55;font-size:.96rem}
 .hours li b{color:var(--navy);font-weight:800}
 .hours li.today{color:var(--red);font-weight:800}
 .hours li.today b{color:var(--red)}
+
+/* mappa in home, sotto orari e contatti */
+.map-card{margin-top:14px;background:var(--paper);border:1.5px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.map-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px}
+.map-head h3{margin:0;font-size:1.08rem;font-weight:900;color:var(--navy)}
+.map-head p{margin:3px 0 0;color:var(--muted);font-weight:600;font-size:.92rem}
+.map-open{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:10px 14px;border-radius:999px;background:var(--red);color:#fff8ea;font-weight:800;font-size:.9rem;text-decoration:none}
+.map-open svg{width:17px;height:17px;flex:none}
+.map-open:active{transform:scale(.98)}
+.map-frame{position:relative;height:320px;background:#e7dfca}
+.map-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.map-tap{position:absolute;inset:0;z-index:2}
+.map-tap:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
+.map-chip{position:absolute;left:12px;bottom:12px;z-index:3;pointer-events:none;background:var(--navy);color:#fff8ea;border-radius:14px;padding:9px 12px;font-weight:900;line-height:1.15;box-shadow:0 8px 22px rgba(31,42,92,.28)}
+.map-chip small{display:block;margin-top:2px;font-weight:600;opacity:.86}
+@media(max-width:560px){.map-frame{height:280px}.map-head{padding:14px}.map-open{padding:9px 12px}}
 
 .note{color:var(--faint);font-size:.8rem;line-height:1.55;margin:16px 2px 0}
 
@@ -741,7 +761,7 @@ body.beer-shaking .app,body.beer-shaking .beer-stage{animation:beer-shake .62s e
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
         Menu
       </button>
-      <a href="https://www.google.com/maps/search/?api=1&amp;query=Piazza+Ravanusella+1+Agrigento" target="_blank" rel="noopener">
+      <a data-map-link href="https://www.google.com/maps/search/?api=1&amp;query=Scaro+Cafe%2C+Piazza+Ravanusella+1%2C+Agrigento" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
         Arrivare
       </a>
@@ -780,7 +800,23 @@ body.beer-shaking .app,body.beer-shaking .beer-stage{animation:beer-shake .62s e
       </div>
     </div>
 
-
+    <section class="map-card" id="mappa" aria-label="Mappa: Scaro Cafe, Piazza Ravanusella 1, Agrigento">
+      <div class="map-head">
+        <div>
+          <h3>Scaro Cafe</h3>
+          <p>Piazza Ravanusella 1 · Agrigento</p>
+        </div>
+        <a class="map-open" data-map-link href="https://www.google.com/maps/search/?api=1&amp;query=Scaro+Cafe%2C+Piazza+Ravanusella+1%2C+Agrigento" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          Apri la mappa
+        </a>
+      </div>
+      <div class="map-frame">
+        <iframe title="Mappa di Scaro Cafe in Piazza Ravanusella, Agrigento" aria-label="Mappa di Scaro Cafe in Piazza Ravanusella, Agrigento" src="https://www.google.com/maps?q=Scaro%20Cafe%2C%20Piazza%20Ravanusella%201%2C%2092100%20Agrigento%20AG&amp;z=17&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <a class="map-tap" data-map-link href="https://www.google.com/maps/search/?api=1&amp;query=Scaro+Cafe%2C+Piazza+Ravanusella+1%2C+Agrigento" target="_blank" rel="noopener" aria-label="Apri la mappa di Scaro Cafe in Piazza Ravanusella 1, Agrigento"></a>
+        <span class="map-chip">Scaro Cafe<small>Piazza Ravanusella</small></span>
+      </div>
+    </section>
 
   </main>
 
@@ -1330,7 +1366,7 @@ body.beer-shaking .app,body.beer-shaking .beer-stage{animation:beer-shake .62s e
     </form>
 
     <div class="contacts">
-      <a href="https://www.google.com/maps/search/?api=1&amp;query=Piazza+Ravanusella+1+Agrigento" target="_blank" rel="noopener">
+      <a data-map-link href="https://www.google.com/maps/search/?api=1&amp;query=Scaro+Cafe%2C+Piazza+Ravanusella+1%2C+Agrigento" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
         Mappa
       </a>
@@ -1359,7 +1395,7 @@ body.beer-shaking .app,body.beer-shaking .beer-stage{animation:beer-shake .62s e
       <div>
         <h4>Dove siamo</h4>
         <p>Piazza Ravanusella 1<br>Agrigento, in pieno centro</p>
-        <p style="margin-top:10px"><a href="https://www.google.com/maps/search/?api=1&amp;query=Piazza+Ravanusella+1+Agrigento" target="_blank" rel="noopener">Apri la mappa</a></p>
+        <p style="margin-top:10px"><a data-map-link href="https://www.google.com/maps/search/?api=1&amp;query=Scaro+Cafe%2C+Piazza+Ravanusella+1%2C+Agrigento" target="_blank" rel="noopener">Apri la mappa</a></p>
       </div>
       <div>
         <h4>Orari</h4>
@@ -1751,6 +1787,9 @@ body.beer-shaking .app,body.beer-shaking .beer-stage{animation:beer-shake .62s e
     "Dove non vedi l'orario, la serata comincia in serata: scrivici su WhatsApp per i dettagli.": "Where no time is shown, the night starts in the evening: message us on WhatsApp for details.",
     "Le serate già fatte restano qui, con la loro data: la storia recente dello Scaro in piazza.": "Past nights stay here, with their dates: Scaro's recent history in the piazza.",
     "Apri la mappa": "Open the map",
+    "Mappa: Scaro Cafe, Piazza Ravanusella 1, Agrigento": "Map: Scaro Cafe, Piazza Ravanusella 1, Agrigento",
+    "Mappa di Scaro Cafe in Piazza Ravanusella, Agrigento": "Map of Scaro Cafe in Piazza Ravanusella, Agrigento",
+    "Apri la mappa di Scaro Cafe in Piazza Ravanusella 1, Agrigento": "Open the map of Scaro Cafe at Piazza Ravanusella 1, Agrigento",
     "Mer – Dom · 17:00 – 02:00": "Wed – Sun · 17:00 – 02:00",
     "Lunedì e martedì chiuso": "Closed Mondays and Tuesdays",
     "Siamo in Piazza Ravanusella 1, nel quartiere Vallicaldi, nel centro storico di Agrigento: un'area segnata dallo spopolamento dopo la frana degli anni Sessanta, oggi abitata anche da una consistente comunità senegalese e da presenze magrebine.": "We are in Piazza Ravanusella 1, in the Vallicaldi quarter, in Agrigento's historic centre: an area marked by depopulation after the landslide of the 1960s, today also home to a large Senegalese community and Maghrebi residents.",
@@ -1988,6 +2027,9 @@ body.beer-shaking .app,body.beer-shaking .beer-stage{animation:beer-shake .62s e
     "Dove non vedi l'orario, la serata comincia in serata: scrivici su WhatsApp per i dettagli.": "Quand l'horaire n'est pas indiqué, la soirée commence en soirée : écris-nous sur WhatsApp pour les détails.",
     "Le serate già fatte restano qui, con la loro data: la storia recente dello Scaro in piazza.": "Les soirées passées restent ici, avec leur date : l'histoire récente du Scaro sur la place.",
     "Apri la mappa": "Ouvrir la carte",
+    "Mappa: Scaro Cafe, Piazza Ravanusella 1, Agrigento": "Carte : Scaro Cafe, Piazza Ravanusella 1, Agrigente",
+    "Mappa di Scaro Cafe in Piazza Ravanusella, Agrigento": "Carte du Scaro Cafe, Piazza Ravanusella, Agrigente",
+    "Apri la mappa di Scaro Cafe in Piazza Ravanusella 1, Agrigento": "Ouvrir la carte du Scaro Cafe, Piazza Ravanusella 1, Agrigente",
     "Mer – Dom · 17:00 – 02:00": "Mer. – Dim. · 17h – 02h",
     "Lunedì e martedì chiuso": "Fermé le lundi et le mardi",
     "Siamo in Piazza Ravanusella 1, nel quartiere Vallicaldi, nel centro storico di Agrigento: un'area segnata dallo spopolamento dopo la frana degli anni Sessanta, oggi abitata anche da una consistente comunità senegalese e da presenze magrebine.": "Nous sommes sur la Piazza Ravanusella 1, dans le quartier Vallicaldi, dans le centre historique d'Agrigente : un secteur marqué par le dépeuplement après le glissement de terrain des années soixante, aujourd'hui habité aussi par une importante communauté sénégalaise et des présences maghrébines.",
@@ -2225,6 +2267,9 @@ body.beer-shaking .app,body.beer-shaking .beer-stage{animation:beer-shake .62s e
     "Dove non vedi l'orario, la serata comincia in serata: scrivici su WhatsApp per i dettagli.": "Cuando no veas la hora, la noche empieza por la noche: escríbenos por WhatsApp para los detalles.",
     "Le serate già fatte restano qui, con la loro data: la storia recente dello Scaro in piazza.": "Las noches ya celebradas quedan aquí, con su fecha: la historia reciente de Scaro en la plaza.",
     "Apri la mappa": "Abrir el mapa",
+    "Mappa: Scaro Cafe, Piazza Ravanusella 1, Agrigento": "Mapa: Scaro Cafe, Piazza Ravanusella 1, Agrigento",
+    "Mappa di Scaro Cafe in Piazza Ravanusella, Agrigento": "Mapa de Scaro Cafe en Piazza Ravanusella, Agrigento",
+    "Apri la mappa di Scaro Cafe in Piazza Ravanusella 1, Agrigento": "Abrir el mapa de Scaro Cafe en Piazza Ravanusella 1, Agrigento",
     "Mer – Dom · 17:00 – 02:00": "Mié. – Dom. · 17:00 – 02:00",
     "Lunedì e martedì chiuso": "Cerrado lunes y martes",
     "Siamo in Piazza Ravanusella 1, nel quartiere Vallicaldi, nel centro storico di Agrigento: un'area segnata dallo spopolamento dopo la frana degli anni Sessanta, oggi abitata anche da una consistente comunità senegalese e da presenze magrebine.": "Estamos en Piazza Ravanusella 1, en el barrio Vallicaldi, en el centro histórico de Agrigento: una zona marcada por la despoblación tras el deslizamiento de los años sesenta, hoy habitada también por una importante comunidad senegalesa y presencias magrebíes.",
@@ -2535,16 +2580,94 @@ body.beer-shaking .app,body.beer-shaking .beer-stage{animation:beer-shake .62s e
     btn.addEventListener("click", function(){ setLang(btn.dataset.lang, true); });
   });
 
+  /* map links: Apple Maps on iPhone and iPad, Google Maps on Android and desktop */
+  (function(){
+    var ua = navigator.userAgent || "";
+    var appleMobile = /iPhone|iPad|iPod/i.test(ua) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    if(!appleMobile) return;
+    var appleMaps = "https://maps.apple.com/?q=Scaro%20Cafe&ll=37.31064,13.57953";
+    document.querySelectorAll("[data-map-link]").forEach(function(a){
+      a.href = appleMaps;
+      a.removeAttribute("target");
+    });
+  })();
+
   /* tabs */
   var tabs = document.querySelectorAll("nav.tabs button, nav.topnav button");
-  function show(name){
+  function show(name, swipeDirection){
     document.querySelectorAll(".screen").forEach(function(s){
-      s.classList.toggle("active", s.id === "screen-" + name);
+      var active = s.id === "screen-" + name;
+      s.classList.toggle("active", active);
+      s.classList.remove("swipe-from-right", "swipe-from-left");
+      if(active && swipeDirection)
+        s.classList.add(swipeDirection < 0 ? "swipe-from-right" : "swipe-from-left");
     });
     tabs.forEach(function(t){ t.setAttribute("aria-selected", t.dataset.tab === name ? "true" : "false"); });
     window.scrollTo({top:0, behavior:"instant"});
   }
   tabs.forEach(function(t){ t.addEventListener("click", function(){ show(t.dataset.tab); }); });
+
+  /* swipe between sections: finger left goes to the next section, finger
+     right to the previous one, wrapping around at both ends. Vertical
+     scrolling, form fields and edge gestures keep working as usual. */
+  (function(){
+    var order = ["stasera", "menu", "eventi", "chi", "prenota"];
+    var startX = 0, startY = 0, startTime = 0, tracking = false, horizontal = false;
+    var suppressClickUntil = 0;
+
+    function currentIndex(){
+      var active = document.querySelector(".screen.active");
+      return active ? order.indexOf(active.id.replace("screen-", "")) : 0;
+    }
+
+    document.addEventListener("touchstart", function(e){
+      tracking = false;
+      horizontal = false;
+      if(e.touches.length !== 1) return;
+      var t = e.touches[0];
+      if(t.clientX < 28 || t.clientX > window.innerWidth - 28) return;
+      if(e.target.closest("input, textarea, select, [contenteditable]")) return;
+      startX = t.clientX;
+      startY = t.clientY;
+      startTime = Date.now();
+      tracking = true;
+    }, {passive:true});
+
+    document.addEventListener("touchmove", function(e){
+      if(!tracking || e.touches.length !== 1) return;
+      var t = e.touches[0];
+      var dx = t.clientX - startX;
+      var dy = t.clientY - startY;
+      if(!horizontal && Math.abs(dx) > 14 && Math.abs(dx) > Math.abs(dy) * 1.4)
+        horizontal = true;
+      if(horizontal) e.preventDefault();
+    }, {passive:false});
+
+    document.addEventListener("touchend", function(e){
+      if(!tracking) return;
+      tracking = false;
+      var t = e.changedTouches[0];
+      var dx = t.clientX - startX;
+      var dy = t.clientY - startY;
+      var threshold = Math.max(56, window.innerWidth * 0.14);
+      if(Date.now() - startTime > 800) return;
+      if(Math.abs(dx) < threshold || Math.abs(dx) < Math.abs(dy) * 1.6) return;
+      var step = dx < 0 ? 1 : -1;
+      var next = (currentIndex() + step + order.length) % order.length;
+      suppressClickUntil = Date.now() + 500;
+      show(order[next], step < 0 ? 1 : -1);
+    }, {passive:true});
+
+    document.addEventListener("touchcancel", function(){ tracking = false; }, {passive:true});
+
+    document.addEventListener("click", function(e){
+      if(Date.now() < suppressClickUntil){
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    }, true);
+  })();
   document.querySelectorAll("[data-goto]").forEach(function(el){
     el.addEventListener("click", function(){
       if(el.dataset.bookDate){
