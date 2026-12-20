@@ -693,6 +693,32 @@ body.beer-shaking .app,body.beer-shaking .beer-stage{animation:beer-shake .62s e
 .install-card .install-close{position:absolute;top:8px;right:8px;width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:#1f2a5c;font-size:1.2rem;cursor:pointer}
 .install-open{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
 @media(min-width:900px){.install-card{bottom:22px}}
+
+/* easter egg volpe: dieci clic sul logo */
+.brand img.fox-wiggle{animation:fox-wiggle .32s ease-in-out}
+@keyframes fox-wiggle{0%,100%{transform:none}25%{transform:rotate(-5deg) scale(1.06)}55%{transform:rotate(5deg) scale(1.06)}80%{transform:rotate(-2deg)}}
+.fox-egg{display:none;align-items:center;gap:14px;margin-top:18px;padding:12px 14px;border:1px solid rgba(246,238,219,.28);border-radius:18px;background:rgba(255,248,234,.07)}
+.fox-egg.is-open{display:flex;animation:fox-in .55s cubic-bezier(.2,1.35,.35,1) both}
+@keyframes fox-in{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+.fox-egg .fox-btn{position:relative;flex:none;width:118px;height:92px;padding:0;border:0;background:transparent;cursor:pointer}
+.fox-egg svg{width:100%;height:100%;overflow:visible;animation:fox-bob 2.6s ease-in-out infinite}
+@keyframes fox-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.fox-egg .fox-tail{transform-origin:62px 118px;animation:fox-tail 1.8s ease-in-out infinite}
+@keyframes fox-tail{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(7deg)}}
+.fox-egg .fox-ear{transform-origin:112px 42px;animation:fox-ear 3.4s ease-in-out infinite}
+@keyframes fox-ear{0%,88%,100%{transform:rotate(0)}92%{transform:rotate(-7deg)}96%{transform:rotate(5deg)}}
+.fox-egg .fox-eyes{transform-origin:112px 76px;animation:fox-blink 4.2s ease-in-out infinite}
+@keyframes fox-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
+.fox-egg.is-happy svg{animation:fox-jump .62s cubic-bezier(.2,1.45,.35,1)}
+@keyframes fox-jump{0%{transform:translateY(0)}38%{transform:translateY(-16px) rotate(-3deg)}68%{transform:translateY(2px) rotate(2deg)}100%{transform:translateY(0)}}
+.fox-egg .fox-spark{position:absolute;color:var(--mustard);font-size:15px;opacity:0;pointer-events:none}
+.fox-egg .fox-spark.s1{left:8px;top:2px}.fox-egg .fox-spark.s2{right:8px;top:10px}.fox-egg .fox-spark.s3{right:24px;bottom:4px}
+.fox-egg.is-happy .fox-spark{animation:fox-spark .62s ease-out both}
+.fox-egg.is-happy .fox-spark.s2{animation-delay:.08s}.fox-egg.is-happy .fox-spark.s3{animation-delay:.16s}
+@keyframes fox-spark{0%{opacity:0;transform:translateY(6px) scale(.5)}45%{opacity:1}100%{opacity:0;transform:translateY(-12px) scale(1.25) rotate(24deg)}}
+.fox-egg p{margin:0;color:#fff8ea;font-family:"Caveat",cursive;font-size:1.45rem;line-height:1.15}
+.fox-egg .fox-close{margin-left:auto;flex:none;width:34px;height:34px;border:1px solid rgba(246,238,219,.35);border-radius:50%;background:transparent;color:#fff8ea;font-size:1.15rem;line-height:1;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.brand img.fox-wiggle,.fox-egg.is-open,.fox-egg svg,.fox-egg .fox-tail,.fox-egg .fox-ear,.fox-egg .fox-eyes,.fox-egg.is-happy svg,.fox-egg.is-happy .fox-spark{animation:none}}
 </style>
 <link rel="stylesheet" href="ordini.css">
 </head>
@@ -701,7 +727,7 @@ body.beer-shaking .app,body.beer-shaking .beer-stage{animation:beer-shake .62s e
 
   <header class="topbar">
     <button class="brand" type="button" data-goto="stasera">
-      <img loading="lazy" decoding="async" src="assets/img-40402a3325.svg" alt="Logo dello Scaro: pomodoro rosso sorridente con stella blu">
+      <img id="brandLogo" loading="lazy" decoding="async" src="assets/img-40402a3325.svg" alt="Logo dello Scaro: pomodoro rosso sorridente con stella blu">
       <div class="name">
         <span class="word">SCARO</span>
         <small>Cafe · Agrigento</small>
@@ -1403,6 +1429,35 @@ body.beer-shaking .app,body.beer-shaking .beer-stage{animation:beer-shake .62s e
       </div>
     </div>
     <p class="legal">© 2026 Scaro Cafe · Piazza Ravanusella 1, Agrigento · <button type="button" id="installOpen" class="install-open">Installa l'app</button></p>
+    <div class="fox-egg" id="foxEgg" hidden>
+      <button type="button" class="fox-btn" id="foxBtn" aria-label="Volpe">
+        <span class="fox-spark s1" aria-hidden="true">✦</span><span class="fox-spark s2" aria-hidden="true">✦</span><span class="fox-spark s3" aria-hidden="true">✦</span>
+        <svg viewBox="0 0 220 170" role="img" aria-label="Una volpe arancione che saluta" focusable="false">
+          <g class="fox-tail">
+            <path d="M70 122C28 118 8 92 18 58c28 8 48 28 58 52 4 10 2 13-6 12Z" fill="#d96c2c"/>
+            <path d="M18 58c14 4 27 12 38 23-12 3-24 1-34-6-4-6-5-12-4-17Z" fill="#fff3dc"/>
+          </g>
+          <ellipse cx="104" cy="128" rx="48" ry="30" fill="#e07b35"/>
+          <ellipse cx="112" cy="136" rx="27" ry="19" fill="#fff3dc"/>
+          <ellipse cx="76" cy="154" rx="17" ry="8" fill="#8a4a24"/>
+          <ellipse cx="140" cy="154" rx="17" ry="8" fill="#8a4a24"/>
+          <g class="fox-ear">
+            <path d="M76 58 66 14l38 24Z" fill="#d96c2c"/><path d="M79 48 74 27l18 12Z" fill="#5b3423"/>
+            <path d="M148 58l10-44-38 24Z" fill="#d96c2c"/><path d="M145 48l5-21-18 12Z" fill="#5b3423"/>
+          </g>
+          <circle cx="112" cy="78" r="48" fill="#e8853d"/>
+          <path d="M68 88c10 28 25 42 44 42s34-14 44-42c-14 8-29 12-44 12S82 96 68 88Z" fill="#fff3dc"/>
+          <g class="fox-eyes" fill="#33231b"><circle cx="92" cy="76" r="5"/><circle cx="132" cy="76" r="5"/></g>
+          <circle cx="78" cy="94" r="8" fill="#f2a65a" opacity=".75"/><circle cx="146" cy="94" r="8" fill="#f2a65a" opacity=".75"/>
+          <ellipse cx="112" cy="101" rx="9" ry="7" fill="#33231b"/>
+          <path d="M112 108v6m0 0c-4 6-11 7-16 3m16-3c4 6 11 7 16 3" fill="none" stroke="#33231b" stroke-width="3" stroke-linecap="round"/>
+          <path d="M150 116c14-4 24-14 28-28" fill="none" stroke="#d96c2c" stroke-width="15" stroke-linecap="round"/>
+          <circle cx="180" cy="84" r="10" fill="#8a4a24"/>
+        </svg>
+      </button>
+      <p id="foxText">Mi hai trovata!</p>
+      <button type="button" class="fox-close" id="foxClose" aria-label="Chiudi">×</button>
+    </div>
   </footer>
 </div>
 <div class="beer-egg" id="beerEgg" hidden role="button" tabindex="-1" aria-label="Tocca per saltare">
@@ -2498,6 +2553,70 @@ body.beer-shaking .app,body.beer-shaking .beer-stage{animation:beer-shake .62s e
   document.addEventListener("keydown", function(e){
     if(beerActive && e.key === "Escape") finishBeerEgg();
   });
+
+
+  /* easter egg volpe: dieci clic sul logo, solo animazione nel footer */
+  var FOX = {
+    it:{found:"Mi hai trovata!", close:"Chiudi", fox:"Volpe"},
+    en:{found:"You found me!", close:"Close", fox:"Fox"},
+    fr:{found:"Tu m'as trouvée !", close:"Fermer", fox:"Renard"},
+    es:{found:"¡Me has encontrado!", close:"Cerrar", fox:"Zorro"}
+  };
+  var brandLogo = document.getElementById("brandLogo"),
+      foxEgg = document.getElementById("foxEgg"),
+      foxBtn = document.getElementById("foxBtn"),
+      foxClose = document.getElementById("foxClose"),
+      foxText = document.getElementById("foxText"),
+      foxClicks = 0, foxLastClick = 0, foxTimer = null;
+  function updateFoxLang(){
+    var copy = FOX[lang] || FOX.it;
+    foxText.textContent = copy.found;
+    foxClose.setAttribute("aria-label", copy.close);
+    foxBtn.setAttribute("aria-label", copy.fox);
+  }
+  function openFoxEgg(){
+    foxClicks = 0;
+    updateFoxLang();
+    foxEgg.hidden = false;
+    foxEgg.classList.remove("is-open");
+    void foxEgg.offsetWidth;
+    foxEgg.classList.add("is-open");
+    window.setTimeout(function(){
+      foxEgg.scrollIntoView({behavior:"smooth", block:"center"});
+    }, 80);
+  }
+  function closeFoxEgg(){
+    foxEgg.classList.remove("is-open", "is-happy");
+    foxEgg.hidden = true;
+    if(foxTimer) window.clearTimeout(foxTimer);
+    foxTimer = null;
+  }
+  if(brandLogo && foxEgg && foxBtn && foxClose){
+    brandLogo.addEventListener("click", function(){
+      var now = Date.now();
+      if(now - foxLastClick > 4000) foxClicks = 0;
+      foxLastClick = now;
+      foxClicks++;
+      if(foxClicks >= 10){
+        openFoxEgg();
+      } else if(foxClicks >= 7){
+        brandLogo.classList.remove("fox-wiggle");
+        void brandLogo.offsetWidth;
+        brandLogo.classList.add("fox-wiggle");
+      }
+    });
+    brandLogo.addEventListener("animationend", function(){
+      brandLogo.classList.remove("fox-wiggle");
+    });
+    foxBtn.addEventListener("click", function(){
+      foxEgg.classList.remove("is-happy");
+      void foxEgg.offsetWidth;
+      foxEgg.classList.add("is-happy");
+      if(foxTimer) window.clearTimeout(foxTimer);
+      foxTimer = window.setTimeout(function(){ foxEgg.classList.remove("is-happy"); }, 700);
+    });
+    foxClose.addEventListener("click", closeFoxEgg);
+  }
 
   function setLang(next, save){
     lang = next;
