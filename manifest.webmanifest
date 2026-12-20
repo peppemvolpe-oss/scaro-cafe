@@ -5,7 +5,7 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#1f2a5c",
+  "background_color": "#fff8ea",
   "theme_color": "#1f2a5c",
   "description": "Menu, eventi e prenotazioni dello Scaro Cafe ad Agrigento.",
   "icons": [
