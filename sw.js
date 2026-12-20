@@ -1,5 +1,5 @@
-const CACHE = "scaro-cafe-v2";
-const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.svg", "./icon-512.svg", "./icon-maskable-512.svg"];
+const CACHE = "scaro-cafe-v3";
+const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.svg", "./icon-512.svg", "./icon-maskable-512.svg", "./ordini.css", "./ordini.js"];
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(CORE)).then(() => self.skipWaiting()));
 });
