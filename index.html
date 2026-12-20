@@ -10,7 +10,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Scaro Cafe">
+<meta name="apple-mobile-web-app-title" content="Scaro Cafè">
 <link rel="icon" type="image/svg+xml" href="icon-192.svg">
 <link rel="apple-touch-icon" href="icon-192.svg">
 <link rel="canonical" href="https://peppemvolpe-oss.github.io/scaro-cafe/">
@@ -3076,17 +3076,17 @@ body.hippie .hippie-exit{display:inline-flex}
 
 <div class="install-card" id="installCard" hidden role="dialog" aria-labelledby="installTitle">
   <button type="button" class="install-close" id="installClose" aria-label="Chiudi">×</button>
-  <h2 id="installTitle">Scaro Cafe sul tuo telefono</h2>
+  <h2 id="installTitle">Scaro Cafè sul tuo telefono</h2>
   <p id="installText"></p>
   <button type="button" class="install-btn" id="installBtn">Installa l'app</button>
 </div>
 <script>
 (function(){
   var T={
-    it:{title:"Scaro Cafe sul tuo telefono",btn:"Installa l'app",close:"Chiudi",open:"Installa l'app",android:"Installa l'app per aprire Scaro Cafe in un tocco, anche dal tavolo.",androidHelp:"Tocca il menu del browser (⋮) e scegli «Installa app» o «Aggiungi a schermata Home».",ios:"Su iPhone e iPad: tocca Condividi, poi «Aggiungi alla schermata Home», poi «Aggiungi».",pc:"Installa l'app per aprire Scaro Cafe dal computer in un tocco.",pcHelp:"Dal menu del browser scegli «Installa Scaro Cafe» o «Aggiungi alla schermata Home»."},
-    en:{title:"Scaro Cafe on your phone",btn:"Install the app",close:"Close",open:"Install the app",android:"Install the app to open Scaro Cafe in one tap, right from your table.",androidHelp:"Tap the browser menu (⋮) and choose “Install app” or “Add to Home screen”.",ios:"On iPhone and iPad: tap Share, then “Add to Home Screen”, then “Add”.",pc:"Install the app to open Scaro Cafe from your computer in one tap.",pcHelp:"From the browser menu choose “Install Scaro Cafe” or “Add to Home screen”."},
-    fr:{title:"Scaro Cafe sur ton téléphone",btn:"Installer l'app",close:"Fermer",open:"Installer l'app",android:"Installe l'app pour ouvrir Scaro Cafe en un geste, même depuis ta table.",androidHelp:"Touche le menu du navigateur (⋮) et choisis « Installer l'application » ou « Ajouter à l'écran d'accueil ».",ios:"Sur iPhone et iPad : touche Partager, puis « Sur l'écran d'accueil », puis « Ajouter ».",pc:"Installe l'app pour ouvrir Scaro Cafe depuis ton ordinateur en un geste.",pcHelp:"Depuis le menu du navigateur, choisis « Installer Scaro Cafe » ou « Ajouter à l'écran d'accueil »."},
-    es:{title:"Scaro Cafe en tu teléfono",btn:"Instalar la app",close:"Cerrar",open:"Instalar la app",android:"Instala la app para abrir Scaro Cafe con un toque, también desde tu mesa.",androidHelp:"Toca el menú del navegador (⋮) y elige «Instalar app» o «Añadir a pantalla de inicio».",ios:"En iPhone y iPad: toca Compartir, luego «Añadir a pantalla de inicio» y después «Añadir».",pc:"Instala la app para abrir Scaro Cafe desde tu ordenador con un toque.",pcHelp:"Desde el menú del navegador elige «Instalar Scaro Cafe» o «Añadir a pantalla de inicio»."}
+    it:{title:"Scaro Cafè sul tuo telefono",btn:"Installa Scaro Cafè",close:"Chiudi",open:"Installa Scaro Cafè",android:"Installa Scaro Cafè, l'app clienti, per aprire lo Scaro in un tocco, anche dal tavolo.",androidHelp:"Tocca il menu del browser (⋮) e scegli «Installa app» o «Aggiungi a schermata Home».",ios:"Su iPhone e iPad: tocca Condividi, poi «Aggiungi alla schermata Home», poi «Aggiungi».",pc:"Installa Scaro Cafè per aprire lo Scaro dal computer in un tocco.",pcHelp:"Dal menu del browser scegli «Installa Scaro Cafè» o «Aggiungi alla schermata Home»."},
+    en:{title:"Scaro Cafè on your phone",btn:"Install Scaro Cafè",close:"Close",open:"Install Scaro Cafè",android:"Install Scaro Cafè, the customer app, to open Scaro in one tap, right from your table.",androidHelp:"Tap the browser menu (⋮) and choose “Install app” or “Add to Home screen”.",ios:"On iPhone and iPad: tap Share, then “Add to Home Screen”, then “Add”.",pc:"Install Scaro Cafè to open Scaro from your computer in one tap.",pcHelp:"From the browser menu choose “Install Scaro Cafè” or “Add to Home screen”."},
+    fr:{title:"Scaro Cafè sur ton téléphone",btn:"Installer Scaro Cafè",close:"Fermer",open:"Installer Scaro Cafè",android:"Installe Scaro Cafè, l'application clients, pour ouvrir le Scaro en un geste, même depuis ta table.",androidHelp:"Touche le menu du navigateur (⋮) et choisis « Installer l'application » ou « Ajouter à l'écran d'accueil ».",ios:"Sur iPhone et iPad : touche Partager, puis « Sur l'écran d'accueil », puis « Ajouter ».",pc:"Installe Scaro Cafè pour ouvrir le Scaro depuis ton ordinateur en un geste.",pcHelp:"Depuis le menu du navigateur, choisis « Installer Scaro Cafè » ou « Ajouter à l'écran d'accueil »."},
+    es:{title:"Scaro Cafè en tu teléfono",btn:"Instalar Scaro Cafè",close:"Cerrar",open:"Instalar Scaro Cafè",android:"Instala Scaro Cafè, la app de clientes, para abrir el Scaro con un toque, también desde tu mesa.",androidHelp:"Toca el menú del navegador (⋮) y elige «Instalar app» o «Añadir a pantalla de inicio».",ios:"En iPhone y iPad: toca Compartir, luego «Añadir a pantalla de inicio» y después «Añadir».",pc:"Instala Scaro Cafè para abrir el Scaro desde tu ordenador con un toque.",pcHelp:"Desde el menú del navegador elige «Instalar Scaro Cafè» o «Añadir a pantalla de inicio»."}
   };
   var card=document.getElementById('installCard'),title=document.getElementById('installTitle'),text=document.getElementById('installText'),btn=document.getElementById('installBtn'),closeBtn=document.getElementById('installClose'),openBtn=document.getElementById('installOpen');
   var deferred=null,helpShown=false;
