@@ -694,35 +694,116 @@ body.beer-shaking .app,body.beer-shaking .beer-stage{animation:beer-shake .62s e
 .install-open{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
 @media(min-width:900px){.install-card{bottom:22px}}
 
-/* easter egg volpe: dieci clic sul logo */
-.brand img.fox-wiggle{animation:fox-wiggle .32s ease-in-out}
-@keyframes fox-wiggle{0%,100%{transform:none}25%{transform:rotate(-5deg) scale(1.06)}55%{transform:rotate(5deg) scale(1.06)}80%{transform:rotate(-2deg)}}
-.fox-egg{display:none;align-items:center;gap:14px;margin-top:18px;padding:12px 14px;border:1px solid rgba(246,238,219,.28);border-radius:18px;background:rgba(255,248,234,.07)}
-.fox-egg.is-open{display:flex;animation:fox-in .55s cubic-bezier(.2,1.35,.35,1) both}
-@keyframes fox-in{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
-.fox-egg .fox-btn{position:relative;flex:none;width:118px;height:92px;padding:0;border:0;background:transparent;cursor:pointer}
-.fox-egg svg{width:100%;height:100%;overflow:visible;animation:fox-bob 2.6s ease-in-out infinite}
-@keyframes fox-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-.fox-egg .fox-tail{transform-origin:62px 118px;animation:fox-tail 1.8s ease-in-out infinite}
-@keyframes fox-tail{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(7deg)}}
-.fox-egg .fox-ear{transform-origin:112px 42px;animation:fox-ear 3.4s ease-in-out infinite}
-@keyframes fox-ear{0%,88%,100%{transform:rotate(0)}92%{transform:rotate(-7deg)}96%{transform:rotate(5deg)}}
-.fox-egg .fox-eyes{transform-origin:112px 76px;animation:fox-blink 4.2s ease-in-out infinite}
-@keyframes fox-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
-.fox-egg.is-happy svg{animation:fox-jump .62s cubic-bezier(.2,1.45,.35,1)}
-@keyframes fox-jump{0%{transform:translateY(0)}38%{transform:translateY(-16px) rotate(-3deg)}68%{transform:translateY(2px) rotate(2deg)}100%{transform:translateY(0)}}
-.fox-egg .fox-spark{position:absolute;color:var(--mustard);font-size:15px;opacity:0;pointer-events:none}
-.fox-egg .fox-spark.s1{left:8px;top:2px}.fox-egg .fox-spark.s2{right:8px;top:10px}.fox-egg .fox-spark.s3{right:24px;bottom:4px}
-.fox-egg.is-happy .fox-spark{animation:fox-spark .62s ease-out both}
-.fox-egg.is-happy .fox-spark.s2{animation-delay:.08s}.fox-egg.is-happy .fox-spark.s3{animation-delay:.16s}
-@keyframes fox-spark{0%{opacity:0;transform:translateY(6px) scale(.5)}45%{opacity:1}100%{opacity:0;transform:translateY(-12px) scale(1.25) rotate(24deg)}}
-.fox-egg p{margin:0;color:#fff8ea;font-family:"Caveat",cursive;font-size:1.45rem;line-height:1.15}
-.fox-egg .fox-close{margin-left:auto;flex:none;width:34px;height:34px;border:1px solid rgba(246,238,219,.35);border-radius:50%;background:transparent;color:#fff8ea;font-size:1.15rem;line-height:1;cursor:pointer}
-@media(prefers-reduced-motion:reduce){.brand img.fox-wiggle,.fox-egg.is-open,.fox-egg svg,.fox-egg .fox-tail,.fox-egg .fox-ear,.fox-egg .fox-eyes,.fox-egg.is-happy svg,.fox-egg.is-happy .fox-spark{animation:none}}
+
+
+/* easter egg hippie: dieci clic sul logo trasformano tutto il sito */
+.brand img.hippie-wiggle{animation:hippie-wiggle .32s ease-in-out}
+@keyframes hippie-wiggle{0%,100%{transform:none}25%{transform:rotate(-5deg) scale(1.06)}55%{transform:rotate(5deg) scale(1.06)}80%{transform:rotate(-2deg)}}
+.hippie-decor{display:none}
+body.hippie{
+  --cream:#f6cf6b; --paper:#fff3cf; --navy:#542a7a; --navy2:#7a3b8f;
+  --red:#cf4a24; --mustard:#f0a51f; --ink:#38220f; --muted:#65452a; --faint:#7c5a38;
+  --line:rgba(84,42,122,.34);
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 88% 2%, rgba(240,165,31,.72) 0 54px, rgba(240,165,31,.24) 55px 104px, transparent 105px),
+    radial-gradient(circle at 4% 18%, rgba(207,74,36,.30) 0 34px, rgba(207,74,36,.13) 35px 76px, transparent 77px),
+    radial-gradient(circle at 96% 42%, rgba(74,124,70,.28) 0 42px, transparent 92px),
+    repeating-radial-gradient(circle at 50% -18%, rgba(255,243,207,.34) 0 18px, rgba(246,207,107,.10) 19px 38px),
+    linear-gradient(180deg,#f8d879 0%,#f3c96b 34%,#eebd68 68%,#e7b95f 100%);
+  background-attachment:fixed;
+}
+body.hippie::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.30;mix-blend-mode:multiply;
+  background-image:radial-gradient(rgba(84,42,122,.20) .7px,transparent .8px),radial-gradient(rgba(207,74,36,.16) .6px,transparent .7px);
+  background-size:7px 7px,11px 11px;background-position:0 0,3px 5px;
+}
+body.hippie .app{position:relative;z-index:1}
+body.hippie .hippie-decor{display:block;position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+body.hippie .hippie-decor svg{position:absolute;opacity:.82;filter:drop-shadow(2px 3px 0 rgba(84,42,122,.18))}
+body.hippie .hippie-sun{width:150px;right:-42px;top:54px;animation:hippie-spin 46s linear infinite}
+body.hippie .hippie-flower-a{width:92px;left:-28px;top:24%}
+body.hippie .hippie-flower-b{width:72px;right:-18px;top:58%}
+body.hippie .hippie-waves{width:520px;max-width:none;left:50%;bottom:48px;transform:translateX(-50%);opacity:.38}
+@keyframes hippie-spin{to{transform:rotate(360deg)}}
+body.hippie .topbar{background:linear-gradient(180deg,rgba(248,216,121,.98) 72%,rgba(248,216,121,0))}
+body.hippie .brand .word,body.hippie .hero-copy h1,body.hippie h2.section,body.hippie .about h2,
+body.hippie .event-card h3,body.hippie .fest-head h3,body.hippie .ord-card h3,body.hippie .map-head h3{
+  font-family:"Caveat","Archivo",system-ui,sans-serif;font-weight:700;letter-spacing:.01em;
+}
+body.hippie .brand .word{color:#542a7a;text-shadow:2px 2px 0 #f0a51f;font-size:1.55rem;line-height:.9}
+body.hippie .hero-copy h1{font-size:clamp(2.15rem,8vw,3rem);line-height:1.02}
+body.hippie h2.section,body.hippie .about h2{font-size:2rem;line-height:1.05}
+body.hippie .event-card h3{font-size:2.15rem}
+body.hippie .ord-card h3{font-size:1.65rem}
+body.hippie .brand img{border:3px solid #542a7a;box-shadow:3px 3px 0 #cf4a24;filter:sepia(.28) saturate(1.35)}
+body.hippie h2.section,body.hippie .about h2{color:#542a7a;text-shadow:2px 2px 0 rgba(240,165,31,.72)}
+body.hippie h2.section::after{
+  content:"";display:block;width:132px;height:12px;margin-top:7px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 12'%3E%3Cpath d='M2 7c10-7 18 5 28 0s18 5 28 0 18 5 28 0 18 5 28 0 12 3 16 1' fill='none' stroke='%23cf4a24' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") left center/contain no-repeat;
+}
+body.hippie .hero{border:3px solid #542a7a;border-radius:34px 14px 34px 14px;box-shadow:7px 7px 0 rgba(207,74,36,.78)}
+body.hippie .hero img{filter:sepia(.34) saturate(1.42) hue-rotate(-8deg) contrast(1.03)}
+body.hippie .hero::after{background:linear-gradient(180deg,rgba(84,42,122,.05) 12%,rgba(122,59,143,.42) 55%,rgba(56,34,15,.92) 94%)}
+body.hippie .hero-copy h1{text-shadow:3px 3px 0 rgba(84,42,122,.88)}
+body.hippie .hero-copy h1 em{color:#ffd166}
+body.hippie .info,body.hippie .about,body.hippie .map-card,body.hippie .menu-sheet,body.hippie .fest,
+body.hippie .format,body.hippie .post-card,body.hippie .press-card,body.hippie .ord-card,body.hippie .install-card,
+body.hippie .friday-note,body.hippie .cta-band,body.hippie .preview{
+  background:linear-gradient(145deg,rgba(255,248,220,.98),rgba(255,232,178,.96));
+  border:3px solid #542a7a;border-radius:28px 10px 28px 10px;box-shadow:5px 5px 0 rgba(207,74,36,.62);
+}
+body.hippie .event-card{background:linear-gradient(145deg,#542a7a,#7a3b8f 58%,#a24a35);border:3px solid #38220f;border-radius:30px 12px 30px 12px;box-shadow:6px 6px 0 rgba(240,165,31,.82)}
+body.hippie .event-card.secondary{background:linear-gradient(145deg,#fff8dc,#ffe8b2);color:var(--ink)}
+body.hippie .quick button,body.hippie .quick a,body.hippie .btn,body.hippie .fest-book,body.hippie .map-open,
+body.hippie .ord-add,body.hippie .ord-send,body.hippie .ord-person,body.hippie .ord-ghost,body.hippie .ord-danger,
+body.hippie .install-card .install-btn{
+  border:2.5px solid #38220f;border-radius:999px 999px 999px 12px;box-shadow:3px 3px 0 rgba(84,42,122,.72);
+}
+body.hippie .btn.primary,body.hippie .quick .primary,body.hippie .map-open,body.hippie .ord-add,body.hippie .install-card .install-btn{
+  background:linear-gradient(90deg,#cf4a24,#e9782e 55%,#f0a51f);color:#fff8dc;
+}
+body.hippie .ord-send,body.hippie .fest-book{background:linear-gradient(90deg,#542a7a,#7a3b8f);color:#fff3cf}
+body.hippie .ord-person[aria-pressed="true"]{background:#542a7a;color:#fff3cf}
+body.hippie .ord-badge{background:#f0a51f;color:#38220f;border:2px solid #38220f}
+body.hippie .ord-cat,body.hippie .cat-head,body.hippie .fest-kicker{color:#cf4a24}
+body.hippie .ord-card h3,body.hippie .ord-item b,body.hippie .ord-price,body.hippie .ord-total,body.hippie .ord-status{color:#542a7a}
+body.hippie input,body.hippie select,body.hippie textarea{background:#fffaf0!important;border-color:rgba(84,42,122,.48)!important}
+body.hippie .gallery img,body.hippie .post-card img,body.hippie .about img,body.hippie .photo img{
+  filter:sepia(.30) saturate(1.38) hue-rotate(-7deg);border-radius:24px 8px 24px 8px;
+}
+body.hippie nav.tabs{background:linear-gradient(90deg,rgba(84,42,122,.98),rgba(122,59,143,.98),rgba(162,74,53,.98));border-top:3px solid #f0a51f}
+body.hippie nav.tabs button[aria-selected="true"]{color:#ffd166}
+body.hippie footer.site{background:linear-gradient(150deg,#542a7a,#7a3b8f 55%,#a24a35);border-top:5px solid #f0a51f;border-radius:42px 42px 0 0}
+body.hippie footer.site h4{color:#ffd166}
+body.hippie .lang button[aria-pressed="true"],body.hippie .topnav button[aria-selected="true"]{background:#542a7a;color:#fff3cf}
+body.hippie .chip,body.hippie .tag,body.hippie .cat-pill,body.hippie .souls span{border:2px solid #542a7a;background:#ffe8b2;color:#542a7a}
+.hippie-exit{
+  display:none;position:fixed;right:14px;bottom:calc(var(--nav-h) + max(env(safe-area-inset-bottom,0px),0px) + 14px);z-index:40;
+  align-items:center;gap:8px;border:2.5px solid #38220f;border-radius:999px 999px 999px 12px;
+  background:linear-gradient(90deg,#fff3cf,#ffd166);color:#38220f;padding:10px 14px;font-weight:900;
+  box-shadow:3px 3px 0 rgba(84,42,122,.78);cursor:pointer;
+}
+body.hippie .hippie-exit{display:inline-flex}
+.hippie-exit svg{width:20px;height:20px;flex:none}
+@media(min-width:900px){.hippie-exit{bottom:22px;right:22px}body.hippie .hippie-flower-a{left:2%}body.hippie .hippie-flower-b{right:2%}}
+@media(prefers-reduced-motion:reduce){.brand img.hippie-wiggle,body.hippie .hippie-sun{animation:none}body.hippie{background-attachment:scroll}}
 </style>
 <link rel="stylesheet" href="ordini.css">
 </head>
 <body>
+
+<div class="hippie-decor" aria-hidden="true">
+  <svg class="hippie-sun" viewBox="0 0 160 160"><g fill="#f0a51f"><path d="M80 2l9 34H71Z"/><path d="M80 158l-9-34h18Z"/><path d="M2 80l34-9v18Z"/><path d="M158 80l-34 9V71Z"/><path d="M25 25l30 19-13 13Z"/><path d="M135 135l-30-19 13-13Z"/><path d="M135 25l-19 30-13-13Z"/><path d="M25 135l19-30 13 13Z"/></g><circle cx="80" cy="80" r="42" fill="#ffd166" stroke="#cf4a24" stroke-width="5"/><circle cx="65" cy="74" r="5" fill="#542a7a"/><circle cx="95" cy="74" r="5" fill="#542a7a"/><path d="M62 92c10 11 26 11 36 0" fill="none" stroke="#542a7a" stroke-width="5" stroke-linecap="round"/></svg>
+  <svg class="hippie-flower-a" viewBox="0 0 120 150"><path d="M60 78c0 28-3 48-10 68" fill="none" stroke="#4a7c46" stroke-width="7" stroke-linecap="round"/><path d="M55 112c-22-4-34-18-36-34 20 0 34 10 39 27Z" fill="#5f9a55"/><g fill="#e9782e"><circle cx="60" cy="24" r="20"/><circle cx="32" cy="46" r="20"/><circle cx="88" cy="46" r="20"/><circle cx="42" cy="72" r="20"/><circle cx="78" cy="72" r="20"/></g><circle cx="60" cy="50" r="19" fill="#ffd166" stroke="#542a7a" stroke-width="4"/></svg>
+  <svg class="hippie-flower-b" viewBox="0 0 120 150"><path d="M60 78c0 28 3 48 10 68" fill="none" stroke="#4a7c46" stroke-width="7" stroke-linecap="round"/><path d="M65 112c22-4 34-18 36-34-20 0-34 10-39 27Z" fill="#5f9a55"/><g fill="#a24a8f"><circle cx="60" cy="24" r="20"/><circle cx="32" cy="46" r="20"/><circle cx="88" cy="46" r="20"/><circle cx="42" cy="72" r="20"/><circle cx="78" cy="72" r="20"/></g><circle cx="60" cy="50" r="19" fill="#fff3cf" stroke="#542a7a" stroke-width="4"/></svg>
+  <svg class="hippie-waves" viewBox="0 0 520 90"><path d="M0 24c43-24 87 24 130 0s87 24 130 0 87 24 130 0 87 24 130 0" fill="none" stroke="#cf4a24" stroke-width="10" stroke-linecap="round"/><path d="M0 58c43-24 87 24 130 0s87 24 130 0 87 24 130 0 87 24 130 0" fill="none" stroke="#542a7a" stroke-width="10" stroke-linecap="round"/></svg>
+</div>
+<button type="button" class="hippie-exit" id="hippieExit" hidden>
+  <svg viewBox="0 0 48 48" aria-hidden="true"><g fill="#e9782e"><circle cx="24" cy="10" r="8"/><circle cx="10" cy="22" r="8"/><circle cx="38" cy="22" r="8"/><circle cx="16" cy="36" r="8"/><circle cx="32" cy="36" r="8"/></g><circle cx="24" cy="24" r="8" fill="#ffd166" stroke="#542a7a" stroke-width="2.5"/></svg>
+  <span id="hippieExitText">Torna normale</span>
+</button>
+<div id="hippieLive" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap"></div>
 <div class="app">
 
   <header class="topbar">
@@ -1429,35 +1510,6 @@ body.beer-shaking .app,body.beer-shaking .beer-stage{animation:beer-shake .62s e
       </div>
     </div>
     <p class="legal">© 2026 Scaro Cafe · Piazza Ravanusella 1, Agrigento · <button type="button" id="installOpen" class="install-open">Installa l'app</button></p>
-    <div class="fox-egg" id="foxEgg" hidden>
-      <button type="button" class="fox-btn" id="foxBtn" aria-label="Volpe">
-        <span class="fox-spark s1" aria-hidden="true">✦</span><span class="fox-spark s2" aria-hidden="true">✦</span><span class="fox-spark s3" aria-hidden="true">✦</span>
-        <svg viewBox="0 0 220 170" role="img" aria-label="Una volpe arancione che saluta" focusable="false">
-          <g class="fox-tail">
-            <path d="M70 122C28 118 8 92 18 58c28 8 48 28 58 52 4 10 2 13-6 12Z" fill="#d96c2c"/>
-            <path d="M18 58c14 4 27 12 38 23-12 3-24 1-34-6-4-6-5-12-4-17Z" fill="#fff3dc"/>
-          </g>
-          <ellipse cx="104" cy="128" rx="48" ry="30" fill="#e07b35"/>
-          <ellipse cx="112" cy="136" rx="27" ry="19" fill="#fff3dc"/>
-          <ellipse cx="76" cy="154" rx="17" ry="8" fill="#8a4a24"/>
-          <ellipse cx="140" cy="154" rx="17" ry="8" fill="#8a4a24"/>
-          <g class="fox-ear">
-            <path d="M76 58 66 14l38 24Z" fill="#d96c2c"/><path d="M79 48 74 27l18 12Z" fill="#5b3423"/>
-            <path d="M148 58l10-44-38 24Z" fill="#d96c2c"/><path d="M145 48l5-21-18 12Z" fill="#5b3423"/>
-          </g>
-          <circle cx="112" cy="78" r="48" fill="#e8853d"/>
-          <path d="M68 88c10 28 25 42 44 42s34-14 44-42c-14 8-29 12-44 12S82 96 68 88Z" fill="#fff3dc"/>
-          <g class="fox-eyes" fill="#33231b"><circle cx="92" cy="76" r="5"/><circle cx="132" cy="76" r="5"/></g>
-          <circle cx="78" cy="94" r="8" fill="#f2a65a" opacity=".75"/><circle cx="146" cy="94" r="8" fill="#f2a65a" opacity=".75"/>
-          <ellipse cx="112" cy="101" rx="9" ry="7" fill="#33231b"/>
-          <path d="M112 108v6m0 0c-4 6-11 7-16 3m16-3c4 6 11 7 16 3" fill="none" stroke="#33231b" stroke-width="3" stroke-linecap="round"/>
-          <path d="M150 116c14-4 24-14 28-28" fill="none" stroke="#d96c2c" stroke-width="15" stroke-linecap="round"/>
-          <circle cx="180" cy="84" r="10" fill="#8a4a24"/>
-        </svg>
-      </button>
-      <p id="foxText">Mi hai trovata!</p>
-      <button type="button" class="fox-close" id="foxClose" aria-label="Chiudi">×</button>
-    </div>
   </footer>
 </div>
 <div class="beer-egg" id="beerEgg" hidden role="button" tabindex="-1" aria-label="Tocca per saltare">
@@ -2555,67 +2607,51 @@ body.beer-shaking .app,body.beer-shaking .beer-stage{animation:beer-shake .62s e
   });
 
 
-  /* easter egg volpe: dieci clic sul logo, solo animazione nel footer */
-  var FOX = {
-    it:{found:"Mi hai trovata!", close:"Chiudi", fox:"Volpe"},
-    en:{found:"You found me!", close:"Close", fox:"Fox"},
-    fr:{found:"Tu m'as trouvée !", close:"Fermer", fox:"Renard"},
-    es:{found:"¡Me has encontrado!", close:"Cerrar", fox:"Zorro"}
+
+
+  /* easter egg hippie: dieci clic sul logo, tema anni 60 per tutto il sito */
+  var HIPPIE = {
+    it:{exit:"Torna normale", on:"Versione hippie anni 60 attiva", off:"Versione normale ripristinata"},
+    en:{exit:"Back to normal", on:"1960s hippie version on", off:"Normal version restored"},
+    fr:{exit:"Retour normal", on:"Version hippie années 60 activée", off:"Version normale rétablie"},
+    es:{exit:"Volver a normal", on:"Versión hippie años 60 activada", off:"Versión normal restaurada"}
   };
   var brandLogo = document.getElementById("brandLogo"),
-      foxEgg = document.getElementById("foxEgg"),
-      foxBtn = document.getElementById("foxBtn"),
-      foxClose = document.getElementById("foxClose"),
-      foxText = document.getElementById("foxText"),
-      foxClicks = 0, foxLastClick = 0, foxTimer = null;
-  function updateFoxLang(){
-    var copy = FOX[lang] || FOX.it;
-    foxText.textContent = copy.found;
-    foxClose.setAttribute("aria-label", copy.close);
-    foxBtn.setAttribute("aria-label", copy.fox);
+      hippieExit = document.getElementById("hippieExit"),
+      hippieExitText = document.getElementById("hippieExitText"),
+      hippieLive = document.getElementById("hippieLive"),
+      hippieClicks = 0, hippieLastClick = 0;
+  function hippieCopy(){ return HIPPIE[lang] || HIPPIE.it; }
+  function setHippie(on){
+    document.body.classList.toggle("hippie", on);
+    hippieExit.hidden = !on;
+    hippieExitText.textContent = hippieCopy().exit;
+    hippieLive.textContent = on ? hippieCopy().on : hippieCopy().off;
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if(meta) meta.setAttribute("content", on ? "#542a7a" : "#1f2a5c");
   }
-  function openFoxEgg(){
-    foxClicks = 0;
-    updateFoxLang();
-    foxEgg.hidden = false;
-    foxEgg.classList.remove("is-open");
-    void foxEgg.offsetWidth;
-    foxEgg.classList.add("is-open");
-    window.setTimeout(function(){
-      foxEgg.scrollIntoView({behavior:"smooth", block:"center"});
-    }, 80);
-  }
-  function closeFoxEgg(){
-    foxEgg.classList.remove("is-open", "is-happy");
-    foxEgg.hidden = true;
-    if(foxTimer) window.clearTimeout(foxTimer);
-    foxTimer = null;
-  }
-  if(brandLogo && foxEgg && foxBtn && foxClose){
+  if(brandLogo && hippieExit){
     brandLogo.addEventListener("click", function(){
       var now = Date.now();
-      if(now - foxLastClick > 4000) foxClicks = 0;
-      foxLastClick = now;
-      foxClicks++;
-      if(foxClicks >= 10){
-        openFoxEgg();
-      } else if(foxClicks >= 7){
-        brandLogo.classList.remove("fox-wiggle");
+      if(now - hippieLastClick > 4000) hippieClicks = 0;
+      hippieLastClick = now;
+      hippieClicks++;
+      if(hippieClicks >= 10){
+        hippieClicks = 0;
+        setHippie(!document.body.classList.contains("hippie"));
+      } else if(hippieClicks >= 7){
+        brandLogo.classList.remove("hippie-wiggle");
         void brandLogo.offsetWidth;
-        brandLogo.classList.add("fox-wiggle");
+        brandLogo.classList.add("hippie-wiggle");
       }
     });
     brandLogo.addEventListener("animationend", function(){
-      brandLogo.classList.remove("fox-wiggle");
+      brandLogo.classList.remove("hippie-wiggle");
     });
-    foxBtn.addEventListener("click", function(){
-      foxEgg.classList.remove("is-happy");
-      void foxEgg.offsetWidth;
-      foxEgg.classList.add("is-happy");
-      if(foxTimer) window.clearTimeout(foxTimer);
-      foxTimer = window.setTimeout(function(){ foxEgg.classList.remove("is-happy"); }, 700);
-    });
-    foxClose.addEventListener("click", closeFoxEgg);
+    hippieExit.addEventListener("click", function(){ setHippie(false); });
+    new MutationObserver(function(){
+      if(document.body.classList.contains("hippie")) hippieExitText.textContent = hippieCopy().exit;
+    }).observe(document.documentElement, {attributes:true, attributeFilter:["lang"]});
   }
 
   function setLang(next, save){
